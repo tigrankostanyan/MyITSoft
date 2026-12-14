@@ -1,5 +1,6 @@
 import { memo, useState } from 'react'
-import { CheckCircle2, Send } from 'lucide-react'
+import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import { submitLead } from '~/lib/submitLead'
 import { useTranslations } from '~/store/ui-store'
 
 const INITIAL_FORM = {
@@ -16,20 +17,45 @@ const INPUT_CLASS =
 
 /** Interactive inquiry form panel inside the contact card. */
 export const ContactFormPanel = memo(function ContactFormPanel() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const [form, setForm] = useState(INITIAL_FORM)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    if (error) setError(null)
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitted(true)
-    setForm(INITIAL_FORM)
+    if (submitting) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      await submitLead({
+        data: {
+          type: 'contact',
+          ...form,
+          locale,
+        },
+      })
+      setSubmitted(true)
+      setForm(INITIAL_FORM)
+    } catch {
+      setError(
+        locale === 'hy'
+          ? 'Չհաջողվեց ուղարկել հայտը։ Խնդրում ենք փորձել կրկին կամ գրել Telegram-ով։'
+          : locale === 'ru'
+            ? 'Не удалось отправить заявку. Попробуйте ещё раз или напишите в Telegram.'
+            : 'Could not send your message. Please try again or reach us on Telegram.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -154,12 +180,23 @@ export const ContactFormPanel = memo(function ContactFormPanel() {
             />
           </div>
 
+          {error && (
+            <p className="rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
+              {error}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E47AD] to-[#2563eb] px-6 py-3.5 font-heading text-sm font-bold text-white shadow-lg shadow-[#2563eb]/35 transition hover:from-[#2563eb] hover:to-[#38bdf8] hover:text-[#070b16] cursor-pointer"
+            disabled={submitting}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E47AD] to-[#2563eb] px-6 py-3.5 font-heading text-sm font-bold text-white shadow-lg shadow-[#2563eb]/35 transition hover:from-[#2563eb] hover:to-[#38bdf8] hover:text-[#070b16] disabled:opacity-60 cursor-pointer"
           >
             <span>{t.contactPage.submitButton}</span>
-            <Send className="h-4 w-4" />
+            {submitting ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Send className="h-4 w-4" />
+            )}
           </button>
         </form>
       )}

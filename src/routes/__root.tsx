@@ -1,19 +1,39 @@
 /// <reference types="vite/client" />
 import { lazy, Suspense, useEffect } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { LazyNotFoundPage } from '~/components/shop/LazyNotFoundPage'
 import { useUIStore } from '~/store/ui-store'
 import '~/styles.css'
 
 const CartToastContainer = lazy(() => import('~/components/shop/CartToast'))
+const FloatingQuickContact = lazy(() => import('~/components/shop/FloatingQuickContact'))
 
 const GOOGLE_FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap'
 
-// Flips deferred font stylesheet from media="print" to "all" once fetched,
-// so the font CSS never blocks first paint.
 const FONT_SWAP_SCRIPT =
   "(function(){var l=document.querySelectorAll('link[data-font-swap]');for(var i=0;i<l.length;i++){(function(n){var f=function(){n.media='all'};if(n.sheet){f()}else{n.addEventListener('load',f)}})(l[i])}})()"
+
+const ORGANIZATION_JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'MyITSoft',
+  url: 'https://myitsoft.com',
+  logo: 'https://myitsoft.com/myitsoft-logo.png',
+  email: 'MyITSoft@mail.ru',
+  telephone: '+37455333525',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '15 Movses Khorenatsi St',
+    addressLocality: 'Yerevan',
+    addressCountry: 'AM',
+  },
+  sameAs: [
+    'https://www.instagram.com/myitsoft/',
+    'https://www.youtube.com/@MyITSoft',
+    'https://t.me/+37455333525',
+  ],
+})
 
 function CartToastPortal() {
   const hasToasts = useUIStore((s) => s.toasts.length > 0)
@@ -33,15 +53,41 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1, viewport-fit=cover',
       },
-      { title: 'MyITSoft — Web Platforms & Business Automation | Armenia' },
+      { title: 'MyITSoft — Web Platforms, CRM/ERP & AI Automation | Armenia' },
       {
         name: 'description',
         content:
-          'MyITSoft — 3D interactive web platforms, CRM/ERP business automation, AI assistants, Telegram bots, and Cloud solutions in Armenia.',
+          'MyITSoft engineers high-performance web platforms, CRM/ERP business automation, AI sales assistants, Telegram bots, and Cloud solutions in Armenia.',
       },
+      { name: 'theme-color', content: '#070b16' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'MyITSoft' },
+      {
+        property: 'og:title',
+        content: 'MyITSoft — Web Platforms, CRM/ERP & AI Automation',
+      },
+      {
+        property: 'og:description',
+        content:
+          'Custom web platforms, business automation, 1C/CRM integrations, and 24/7 AI assistants engineered in Yerevan, Armenia.',
+      },
+      { property: 'og:url', content: 'https://myitsoft.com' },
+      { property: 'og:image', content: 'https://myitsoft.com/images/hero/showcase-engineering.jpg' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      {
+        name: 'twitter:title',
+        content: 'MyITSoft — Web Platforms, CRM/ERP & AI Automation',
+      },
+      {
+        name: 'twitter:description',
+        content:
+          'Custom web platforms, CRM/ERP automation, and AI sales assistants in Armenia.',
+      },
+      { name: 'twitter:image', content: 'https://myitsoft.com/images/hero/showcase-engineering.jpg' },
     ],
     links: [
       { rel: 'icon', type: 'image/png', href: '/myitsoft-logo-icon.png' },
+      { rel: 'canonical', href: 'https://myitsoft.com' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
@@ -57,6 +103,9 @@ export const Route = createRootRoute({
 })
 
 function RootLayout() {
+  const locale = useUIStore((s) => s.locale)
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+
   useEffect(() => {
     useUIStore.getState().hydrateLocale()
 
@@ -88,10 +137,20 @@ function RootLayout() {
     }
   }, [])
 
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale
+    }
+  }, [locale])
+
   return (
-    <html lang="en" className="dark overflow-x-clip">
+    <html lang={locale} className="dark overflow-x-clip">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: ORGANIZATION_JSON_LD }}
+        />
         <script
           dangerouslySetInnerHTML={{ __html: FONT_SWAP_SCRIPT }}
         />
@@ -100,7 +159,12 @@ function RootLayout() {
         </noscript>
       </head>
       <body className="bg-[#0d1220] text-white antialiased selection:bg-[#2563eb] selection:text-white overflow-x-clip">
-        <Outlet />
+        <div key={pathname} className="page-transition-enter">
+          <Outlet />
+        </div>
+        <Suspense fallback={null}>
+          <FloatingQuickContact />
+        </Suspense>
         <CartToastPortal />
         <Scripts />
       </body>

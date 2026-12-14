@@ -91,6 +91,14 @@ export const NewsletterFooter = memo(function NewsletterFooter({
               ))}
               <li>
                 <Link
+                  to="/works"
+                  className="text-sm text-white/75 transition hover:text-[#38bdf8]"
+                >
+                  {t.footer.navLinks.works}
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/contact"
                   className="text-sm text-white/75 transition hover:text-[#38bdf8]"
                 >
@@ -170,7 +178,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
 
         <div className="flex flex-col items-center justify-center border-t border-white/10 pt-6">
           <div className="text-center text-xs text-white/60">
-            Copyright 2020-2027{' '}
+            Copyright 2020–{new Date().getFullYear()}{' '}
             <span className="font-medium text-white/85">&ldquo;MyITSoft&rdquo; Company</span> | All
             Rights Reserved
           </div>

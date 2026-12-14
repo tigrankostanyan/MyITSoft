@@ -1,4 +1,4 @@
-import { lazy, startTransition, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useUIStore } from '~/store/ui-store'
 import { useHomeScrollChoreography } from '~/lib/useHomeScrollChoreography'
@@ -10,8 +10,6 @@ import {
   BelowFoldMainSections,
 } from '~/components/home/BelowFoldSections'
 
-const CartDrawer = lazy(() => import('~/components/shop/CartDrawer'))
-
 export const Route = createFileRoute('/')({
   head: () => ({
     links: [
@@ -20,12 +18,6 @@ export const Route = createFileRoute('/')({
         as: 'image',
         href: '/myitsoft-logo.webp',
         fetchPriority: 'high',
-      },
-      {
-        rel: 'preload',
-        as: 'fetch',
-        href: '/models/macbook.glb',
-        crossOrigin: 'anonymous',
       },
     ],
   }),
@@ -38,11 +30,6 @@ function Home() {
   const heroLogoRefs = useRef<(HTMLDivElement | null)[]>([])
   const heroDarkenRef = useRef<HTMLDivElement>(null)
   const heroContentRef = useRef<HTMLDivElement>(null)
-
-  const cartTrackRef = useRef<HTMLDivElement>(null)
-  const cartProgressRef = useRef(0)
-  const cartSpotlightRef = useRef<HTMLDivElement>(null)
-  const cartFloorGlowRef = useRef<HTMLDivElement>(null)
 
   const [belowFoldMounted, setBelowFoldMounted] = useState(false)
 
@@ -59,14 +46,11 @@ function Home() {
     if (belowFoldMounted) return
     const timer = window.setTimeout(() => {
       startTransition(() => setBelowFoldMounted(true))
-    }, 1400)
+    }, 1200)
     return () => window.clearTimeout(timer)
   }, [belowFoldMounted])
 
-  const cartOpen = useUIStore((s) => s.cartOpen)
-  const overlayOpen = useUIStore(
-    (s) => s.cartOpen || s.inspectorId !== null || s.preloaderOpen,
-  )
+  const overlayOpen = useUIStore((s) => s.inspectorId !== null || s.preloaderOpen)
 
   const lenisRef = useHomeScrollChoreography({
     heroTrackRef,
@@ -74,10 +58,6 @@ function Home() {
     heroLogoRefs,
     heroDarkenRef,
     heroContentRef,
-    cartTrackRef,
-    cartProgressRef,
-    cartSpotlightRef,
-    cartFloorGlowRef,
     overlayOpen,
   })
 
@@ -85,7 +65,7 @@ function Home() {
     (id: string) => {
       const scrollToTarget = (el: HTMLElement) => {
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, { duration: 1.15 })
+          lenisRef.current.scrollTo(el, { duration: 1.0 })
         } else {
           el.scrollIntoView({ behavior: 'smooth' })
         }
@@ -134,16 +114,10 @@ function Home() {
         />
 
         {belowFoldMounted ? (
-          <BelowFoldMainSections
-            onJumpTo={jumpTo}
-            cartTrackRef={cartTrackRef}
-            cartProgressRef={cartProgressRef}
-            cartSpotlightRef={cartSpotlightRef}
-            cartFloorGlowRef={cartFloorGlowRef}
-          />
+          <BelowFoldMainSections onJumpTo={jumpTo} />
         ) : (
           <div
-            className="min-h-[150vh]"
+            className="min-h-[120vh]"
             aria-hidden="true"
             style={{ contain: 'layout paint style' }}
           />
@@ -151,12 +125,6 @@ function Home() {
       </main>
 
       {belowFoldMounted && <BelowFoldFooter onJumpTo={jumpTo} />}
-
-      {cartOpen && (
-        <Suspense fallback={null}>
-          <CartDrawer />
-        </Suspense>
-      )}
     </div>
   )
 }

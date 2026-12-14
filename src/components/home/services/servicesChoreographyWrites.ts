@@ -52,12 +52,12 @@ export function applyServicesChoreography(
   }
 
   for (let i = 0; i < SERVICES.length; i++) {
-    const rowStart = 0.04 + i * 0.085
-    const lineP = smootherstep(rowStart - 0.025, rowStart + 0.09, p)
+    const rowStart = 0.06 + i * 0.21
+    const lineP = smootherstep(rowStart - 0.05, rowStart + 0.16, p)
     const rowP =
       i === 0
-        ? Math.max(smootherstep(0.42, 0.96, entryP) * 0.9, smootherstep(0.0, 0.1, p))
-        : smootherstep(rowStart, rowStart + 0.11, p)
+        ? Math.max(smootherstep(0.42, 0.96, entryP) * 0.9, smootherstep(0.0, 0.14, p))
+        : smootherstep(rowStart, rowStart + 0.22, p)
 
     const div = targets.dividerRefs.current[i]
     if (div) {
@@ -98,18 +98,19 @@ export function applyServicesChoreography(
   }
 
   if (targets.bottomDividerRef.current) {
-    const bLineP = smootherstep(0.36, 0.46, p)
+    const bLineP = smootherstep(0.76, 0.94, p)
     targets.bottomDividerRef.current.style.transform = `scaleX(${bLineP.toFixed(4)})`
   }
 
   if (targets.footerRef.current) {
-    const fP = smootherstep(0.39, 0.5, p)
+    const fP = smootherstep(0.8, 0.96, p)
     targets.footerRef.current.style.opacity = fP.toFixed(3)
     targets.footerRef.current.style.transform = `translate3d(0, ${((1 - fP) * (isDesktopView ? 24 : 16)).toFixed(2)}px, 0)`
     targets.footerRef.current.style.pointerEvents = fP > 0.45 ? 'auto' : 'none'
   }
 
-  return p >= 0.48
-    ? Math.min(SERVICES.length - 1, Math.floor(clamp01((p - 0.48) / 0.46) * SERVICES.length))
-    : 0
+  return Math.min(
+    SERVICES.length - 1,
+    Math.floor(clamp01(p / 0.92) * SERVICES.length),
+  )
 }

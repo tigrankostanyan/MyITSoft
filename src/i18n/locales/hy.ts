@@ -5,6 +5,9 @@ export const hy: SiteTranslations = {
     contactTitle: 'Կապ մեզ հետ — MyITSoft',
     contactDescription:
       'Կապվեք MyITSoft-ի հետ՝ վեբ կայքերի, մոբայլ հավելվածների, բիզնեսի ավտոմատացման և AI լուծումների համար։ Երևան, Մովսես Խորենացի փող. 15։',
+    worksTitle: 'Մեր աշխատանքները — MyITSoft',
+    worksDescription:
+      'MyITSoft-ի իրականացրած վեբ կայքերը, օնլայն խանութները, թվային հարթակները և բիզնես ավտոմատացման նախագծերը։',
   },
   preloader: {
     subtitle: '3D ՎԵԲ ԿԱՅՔԵՐ · CRM/ERP · AI ԲՈՏԵՐ · ԲԻԶՆԵՍԻ ԱՎՏՈՄԱՏԱՑՈՒՄ',
@@ -14,6 +17,7 @@ export const hy: SiteTranslations = {
     mainNavAria: 'Գլխավոր նավիգացիա',
     backToTopAria: 'Վերադառնալ վերև',
     homeAria: 'Գլխավոր էջ',
+    works: 'Աշխատանքներ',
     contact: 'Կապ',
     call: 'Զանգել',
     callAriaPrefix: 'Զանգահարել՝',
@@ -25,6 +29,7 @@ export const hy: SiteTranslations = {
     mobileTabs: {
       home: 'Գլխավոր',
       services: 'Լուծումներ',
+      works: 'Գործեր',
       team: 'Թիմը',
       contact: 'Կապ',
     },
@@ -182,8 +187,7 @@ export const hy: SiteTranslations = {
   },
   services: {
     title: 'Մեր ծառայությունները',
-    tagline:
-      'Վերլուծում, նախագծում և թեստավորում ենք յուրաքանչյուր լուծում՝ առաջնորդվելով ոլորտի լավագույն փորձով։',
+    tagline: 'Ինչ ենք ստեղծում։',
     footerPrompt: 'ԸՆՏՐԵՔ ՈՒՂՂՈՒԹՅՈՒՆԸ՝ ՄԱՆՐԱՄԱՍՆԵՐԸ ՏԵՍՆԵԼՈՒ ՀԱՄԱՐ',
     ctaButton: 'ՔՆՆԱՐԿԵԼ ՁԵՐ ԽՆԴԻՐԸ',
     items: [
@@ -332,8 +336,9 @@ export const hy: SiteTranslations = {
     contactHeading: 'Կապ և գրասենյակ',
     navLinks: {
       home: 'Գլխավոր',
-      solutions: 'Լուծումներ',
+      solutions: 'Մեր մասին',
       services: 'Ծառայություններ',
+      works: 'Մեր աշխատանքները',
       team: 'Մեր թիմը',
       faq: 'ՀՏՀ',
       contact: 'Կապ մեզ հետ',
@@ -481,6 +486,38 @@ export const hy: SiteTranslations = {
         'Ժամանակակից կորպորատիվ կայք՝ հայերեն, ռուսերեն և անգլերեն տարբերակներով, հեշտ կառավարման վահանակով, հաճախորդների հայտերի համակարգով և բարձր անվտանգությամբ։',
       ingredients: ['3 լեզվի աջակցություն', 'Հեշտ CMS կառավարում', 'Հայտերի ավտոմատ ուղարկում', 'Google Analytics & SEO'],
     },
+  },
+  worksPage: {
+    eyebrow: 'MYITSOFT · ՊՈՐՏՖՈԼԻՈ',
+    title: 'Մեր',
+    titleHighlight: 'Աշխատանքները',
+    subtitle:
+      'Իրական նախագծեր, որոնք ստեղծված են արագության, կատարյալ դիզայնի և բիզնեսի աճի համար։ Յուրաքանչյուր կայքի նախադիտումը գեներացվում է ավտոմատ՝ իրական հղումից։',
+    stats: [
+      { value: '80+', label: 'Իրականացված նախագիծ' },
+      { value: '99.9%', label: 'Կայուն աշխատանք' },
+      { value: '3D · Web · AI', label: 'Տեխնոլոգիական ստեկ' },
+    ],
+    filters: {
+      all: 'Բոլորը',
+      websites: 'Վեբ կայքեր',
+      ecommerce: 'Օնլայն խանութներ',
+      platforms: 'Հարթակներ',
+      automation: 'CRM և Ավտոմատացում',
+    },
+    featuredBadge: 'ԸՆՏՐՎԱԾ ՆԱԽԱԳԻԾ',
+    liveBadge: 'ԱԿՏԻՎ ԿԱՅՔ',
+    visitSite: 'Բացել կայքը',
+    quickPreview: 'Դիտել ավելի մոտից',
+    closePreview: 'Փակել նախադիտումը',
+    loadingPreview: 'Բեռնվում է կայքի պատկերը…',
+    emptyTitle: 'Այս բաժնում դեռ նախագծեր չկան',
+    emptyDesc: 'Ընտրեք այլ կատեգորիա կամ կապվեք մեզ հետ՝ նմանատիպ լուծում ստեղծելու համար։',
+    ctaEyebrow: 'ՀԱՋՈՐԴ ՆԱԽԱԳԻԾԸ ԿԱՐՈՂ Է ԼԻՆԵԼ ՁԵՐԸ',
+    ctaTitle: 'Պատրա՞ստ եք ստեղծել ձեր հաջորդ թվային պրոդուկտը',
+    ctaDesc:
+      'Պատմեք ձեր գաղափարի մասին՝ մենք կառաջարկենք ճարտարապետությունը, դիզայնը և հստակ գործողությունների պլանը։',
+    ctaButton: 'ՔՆՆԱՐԿԵԼ ՆԱԽԱԳԻԾԸ',
   },
   notFound: {
     badge: 'MYITSOFT · ՍԽԱԼ 404',

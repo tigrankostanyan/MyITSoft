@@ -20,6 +20,8 @@ export interface SiteTranslations {
   meta: {
     contactTitle: string
     contactDescription: string
+    worksTitle: string
+    worksDescription: string
   }
   preloader: {
     subtitle: string
@@ -29,6 +31,7 @@ export interface SiteTranslations {
     mainNavAria: string
     backToTopAria: string
     homeAria: string
+    works: string
     contact: string
     call: string
     callAriaPrefix: string
@@ -40,6 +43,7 @@ export interface SiteTranslations {
     mobileTabs: {
       home: string
       services: string
+      works: string
       team: string
       contact: string
     }
@@ -185,6 +189,7 @@ export interface SiteTranslations {
       home: string
       solutions: string
       services: string
+      works: string
       team: string
       faq: string
       contact: string
@@ -267,6 +272,35 @@ export interface SiteTranslations {
   }
   categoryLabels: Record<'websites' | 'automation' | 'bots' | 'ecommerce' | 'cloud', string>
   products: Record<string, ProductTranslation>
+  worksPage: {
+    eyebrow: string
+    title: string
+    titleHighlight: string
+    subtitle: string
+    stats: {
+      value: string
+      label: string
+    }[]
+    filters: {
+      all: string
+      websites: string
+      ecommerce: string
+      platforms: string
+      automation: string
+    }
+    featuredBadge: string
+    liveBadge: string
+    visitSite: string
+    quickPreview: string
+    closePreview: string
+    loadingPreview: string
+    emptyTitle: string
+    emptyDesc: string
+    ctaEyebrow: string
+    ctaTitle: string
+    ctaDesc: string
+    ctaButton: string
+  }
   notFound: {
     badge: string
     codeLabel: string

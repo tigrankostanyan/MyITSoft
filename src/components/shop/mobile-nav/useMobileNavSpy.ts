@@ -12,10 +12,10 @@ import {
   computeNotchMetrics,
 } from './notchGeometry'
 
-export type BottomNavTab = 'home' | 'services' | 'contact'
+export type BottomNavTab = 'home' | 'services' | 'works' | 'contact'
 
 interface UseMobileNavSpyArgs {
-  isContactPage: boolean
+  fixedTab: BottomNavTab | null
   itemCount: number
   activeIndex: number
   navRef: React.RefObject<HTMLDivElement | null>
@@ -33,7 +33,7 @@ const SPRING_MASS = 0.75
 
 /** Manages zero-reflow section scroll-spy, resize width observation, and damped spring notch geometry. */
 export function useMobileNavSpy({
-  isContactPage,
+  fixedTab,
   itemCount,
   activeIndex,
   navRef,
@@ -49,7 +49,7 @@ export function useMobileNavSpy({
   const springPosRef = useRef(activeIndex)
   const springVelRef = useRef(0)
   const targetIdxRef = useRef(activeIndex)
-  const lastAppliedRef = useRef({ w: 300, idx: isContactPage ? 2 : 0 })
+  const lastAppliedRef = useRef({ w: 300, idx: activeIndex })
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 575px)')
@@ -60,11 +60,11 @@ export function useMobileNavSpy({
   }, [])
 
   useEffect(() => {
-    setSelectedTab(isContactPage ? 'contact' : 'home')
-  }, [isContactPage, setSelectedTab])
+    setSelectedTab(fixedTab ?? 'home')
+  }, [fixedTab, setSelectedTab])
 
   useEffect(() => {
-    if (isContactPage || !isMobileViewport) return
+    if (fixedTab !== null || !isMobileViewport) return
 
     let shopTop = Infinity
     let contactTop = Infinity
@@ -126,7 +126,7 @@ export function useMobileNavSpy({
       if (spyRaf) cancelAnimationFrame(spyRaf)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [isContactPage, isMobileViewport, manualLockUntilRef, setSelectedTab])
+  }, [fixedTab, isMobileViewport, manualLockUntilRef, setSelectedTab])
 
   useEffect(() => {
     const el = navRef.current

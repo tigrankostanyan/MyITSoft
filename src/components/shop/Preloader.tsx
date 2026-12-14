@@ -4,7 +4,7 @@ import { usePreloaderLock } from './preloader/usePreloaderLock'
 
 const BRAND_LETTERS = ['M', 'y', 'I', 'T', 'S', 'o', 'f', 't'] as const
 
-/** GPU-composited pure CSS brand intro curtain that lifts upward while fading to transparent. */
+/** GPU-composited pure CSS brand intro that dissolves smoothly into the page. */
 export function Preloader() {
   const { t } = useTranslations()
   const preloaderSeen = useUIStore((s) => s.preloaderSeen)
@@ -21,11 +21,11 @@ export function Preloader() {
       ref={shellRef}
       role="status"
       aria-label={t.preloader.ariaLabel}
-      className="preloader-shell fixed inset-0 z-[100] flex flex-col justify-center overflow-hidden touch-none overscroll-none bg-[#050811] text-white select-none will-change-[transform,opacity]"
+      className="preloader-shell fixed inset-0 z-[100] flex flex-col justify-center overflow-hidden touch-none overscroll-none bg-[#050811] text-white select-none will-change-[opacity]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="preloader-bg pointer-events-none absolute inset-0"
         style={{
           backgroundImage: [
             'radial-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px)',
@@ -37,7 +37,7 @@ export function Preloader() {
         }}
       />
 
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
+      <div className="preloader-content relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
         <div className="preloader-logo mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0c1630] p-2.5 shadow-[0_14px_40px_rgba(30,71,173,0.45)] ring-1 ring-white/15 min-[360px]:mb-5 min-[360px]:h-16 min-[360px]:w-16 min-[360px]:p-3 sm:mb-6 sm:h-20 sm:w-20">
           <img
             src="/myitsoft-logo.webp"
@@ -92,7 +92,7 @@ export function Preloader() {
           })}
         </div>
 
-        <div className="mt-7 h-[2px] w-[min(280px,62%)] overflow-hidden rounded-full bg-white/10 sm:mt-9">
+        <div className="preloader-bar-track mt-7 h-[2px] w-[min(280px,62%)] overflow-hidden rounded-full bg-white/10 sm:mt-9">
           <div className="preloader-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-[#1E47AD] via-[#38bdf8] to-[#00e5ff]" />
         </div>
       </div>

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import { useUIStore } from '~/store/ui-store'
-import { applyCartGlowWrites } from './home-scroll/cartGlowWrites'
 import { applyHeroScrollWrites } from './home-scroll/heroScrollWrites'
 import {
   clamp01,
@@ -18,10 +17,6 @@ interface ScrollChoreographyArgs {
   heroLogoRefs: React.MutableRefObject<(HTMLDivElement | null)[]>
   heroDarkenRef: React.RefObject<HTMLDivElement | null>
   heroContentRef: React.RefObject<HTMLDivElement | null>
-  cartTrackRef: React.RefObject<HTMLDivElement | null>
-  cartProgressRef: React.MutableRefObject<number>
-  cartSpotlightRef: React.RefObject<HTMLDivElement | null>
-  cartFloorGlowRef: React.RefObject<HTMLDivElement | null>
   overlayOpen: boolean
 }
 
@@ -31,10 +26,6 @@ export function useHomeScrollChoreography({
   heroLogoRefs,
   heroDarkenRef,
   heroContentRef,
-  cartTrackRef,
-  cartProgressRef,
-  cartSpotlightRef,
-  cartFloorGlowRef,
   overlayOpen,
 }: ScrollChoreographyArgs) {
   const lenisRef = useRef<Lenis | null>(null)
@@ -45,10 +36,7 @@ export function useHomeScrollChoreography({
     let disposed = false
     let heroTop = 0
     let heroRange = 1
-    let cartTop = 0
-    let cartRange = 1
     let heroActive = true
-    let cartActive = true
 
     const applyHeroLogos = (scroll: number, vh: number) => {
       applyHeroScrollWrites(
@@ -59,16 +47,7 @@ export function useHomeScrollChoreography({
       )
     }
 
-    const applyCartGlow = (scroll: number) => {
-      cartProgressRef.current = applyCartGlowWrites(
-        { cartSpotlightRef, cartFloorGlowRef },
-        scroll,
-        cartTop,
-        cartRange,
-      )
-    }
-
-    const updateCartAndHero = (scroll: number) => {
+    const updateHero = (scroll: number) => {
       const vh = getStableViewportHeight()
       const heroLimit = heroTop + heroRange + vh * 0.6
       if (scroll <= heroLimit) {
@@ -80,16 +59,6 @@ export function useHomeScrollChoreography({
         heroActive = false
         scrollProgressRef.current = 1
         applyHeroLogos(heroLimit, vh)
-      }
-
-      const cartMin = cartTop - vh
-      const cartMax = cartTop + cartRange + vh
-      if (scroll >= cartMin && scroll <= cartMax) {
-        cartActive = true
-        applyCartGlow(scroll)
-      } else if (cartActive) {
-        cartActive = false
-        applyCartGlow(scroll < cartMin ? cartMin : cartMax)
       }
     }
 
@@ -113,15 +82,9 @@ export function useHomeScrollChoreography({
         heroTop = hb.top
         heroRange = Math.max(1, hb.height - vh)
       }
-      if (cartTrackRef.current) {
-        const cb = measureElementBounds(cartTrackRef.current)
-        cartTop = cb.top
-        cartRange = Math.max(1, cb.height - vh)
-      }
       heroActive = true
-      cartActive = true
       syncCachedScrollY()
-      updateCartAndHero(getCachedScrollY())
+      updateHero(getCachedScrollY())
     }
 
     measureTracks()
@@ -134,20 +97,16 @@ export function useHomeScrollChoreography({
         measureTracks()
       })
       if (heroTrackRef.current) trackResizeObserver.observe(heroTrackRef.current)
-      if (cartTrackRef.current) trackResizeObserver.observe(cartTrackRef.current)
     }
 
     const unsubLayout = subscribeLayoutChange(() => {
       lenis.resize()
       measureTracks()
-      if (cartTrackRef.current && trackResizeObserver) {
-        trackResizeObserver.observe(cartTrackRef.current)
-      }
     })
 
     lenis.on('scroll', ({ scroll }: { scroll: number }) => {
       syncCachedScrollY(scroll)
-      updateCartAndHero(scroll)
+      updateHero(scroll)
     })
 
     const onNativeScroll = () => {
@@ -155,7 +114,7 @@ export function useHomeScrollChoreography({
       const y = window.scrollY || 0
       if (Math.abs(y - getCachedScrollY()) > 0.5) {
         syncCachedScrollY(y)
-        updateCartAndHero(y)
+        updateHero(y)
       }
     }
     window.addEventListener('scroll', onNativeScroll, { passive: true })
@@ -174,10 +133,6 @@ export function useHomeScrollChoreography({
     heroLogoRefs,
     heroDarkenRef,
     heroContentRef,
-    cartTrackRef,
-    cartProgressRef,
-    cartSpotlightRef,
-    cartFloorGlowRef,
   ])
 
   useEffect(() => {

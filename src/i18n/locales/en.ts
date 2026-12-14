@@ -5,6 +5,9 @@ export const en: SiteTranslations = {
     contactTitle: 'Contact Us — MyITSoft',
     contactDescription:
       'Get in touch with MyITSoft for custom web platforms, mobile applications, business automation, and AI solutions. 15 Movses Khorenatsi St, Yerevan.',
+    worksTitle: 'Our Works — MyITSoft',
+    worksDescription:
+      'Explore websites, e-commerce stores, custom web platforms, and business automation systems engineered by MyITSoft.',
   },
   preloader: {
     subtitle: '3D WEB PLATFORMS · CRM/ERP · AI BOTS · BUSINESS AUTOMATION',
@@ -14,6 +17,7 @@ export const en: SiteTranslations = {
     mainNavAria: 'Main navigation',
     backToTopAria: 'Back to top',
     homeAria: 'Home page',
+    works: 'Works',
     contact: 'Contact',
     call: 'Call',
     callAriaPrefix: 'Call:',
@@ -25,6 +29,7 @@ export const en: SiteTranslations = {
     mobileTabs: {
       home: 'Home',
       services: 'Solutions',
+      works: 'Works',
       team: 'Team',
       contact: 'Contact',
     },
@@ -182,8 +187,7 @@ export const en: SiteTranslations = {
   },
   services: {
     title: 'Our Services',
-    tagline:
-      'We analyze, architect, and test every solution—guided by industry best practices and modern technology.',
+    tagline: 'What we build.',
     footerPrompt: 'SELECT A DISCIPLINE TO EXPLORE DETAILS',
     ctaButton: 'DISCUSS YOUR CHALLENGE',
     items: [
@@ -332,8 +336,9 @@ export const en: SiteTranslations = {
     contactHeading: 'Contact & Office',
     navLinks: {
       home: 'Home',
-      solutions: 'Solutions',
+      solutions: 'About Us',
       services: 'Services',
+      works: 'Our Works',
       team: 'Our Team',
       faq: 'FAQ',
       contact: 'Contact Us',
@@ -481,6 +486,38 @@ export const en: SiteTranslations = {
         'Modern corporate web portal in Armenian, Russian, and English with an intuitive CMS, automated lead routing, and enterprise-grade security.',
       ingredients: ['3-Language Support (HY/RU/EN)', 'Intuitive CMS Console', 'Automated Lead Routing', 'Google Analytics & SEO'],
     },
+  },
+  worksPage: {
+    eyebrow: 'MYITSOFT · PORTFOLIO',
+    title: 'Our',
+    titleHighlight: 'Works',
+    subtitle:
+      'Real digital products engineered for speed, refined craft, and measurable business growth. Every preview is generated automatically from the live website.',
+    stats: [
+      { value: '80+', label: 'Delivered Projects' },
+      { value: '99.9%', label: 'Production Uptime' },
+      { value: '3D · Web · AI', label: 'Technology Stack' },
+    ],
+    filters: {
+      all: 'All Projects',
+      websites: 'Websites',
+      ecommerce: 'E-Commerce',
+      platforms: 'Platforms',
+      automation: 'CRM & Automation',
+    },
+    featuredBadge: 'FEATURED CASE',
+    liveBadge: 'LIVE SITE',
+    visitSite: 'Visit Website',
+    quickPreview: 'Quick Preview',
+    closePreview: 'Close preview',
+    loadingPreview: 'Capturing live preview…',
+    emptyTitle: 'No projects in this category yet',
+    emptyDesc: 'Select another category or reach out to us to build a tailored solution.',
+    ctaEyebrow: 'YOUR PROJECT COULD BE NEXT',
+    ctaTitle: 'Ready to build your next digital product?',
+    ctaDesc:
+      'Tell us about your vision—we will design the architecture, visual craft, and clear roadmap to launch.',
+    ctaButton: 'DISCUSS PROJECT',
   },
   notFound: {
     badge: 'MYITSOFT · ERROR 404',

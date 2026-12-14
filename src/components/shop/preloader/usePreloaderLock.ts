@@ -17,8 +17,8 @@ const MAX_WAIT_MS = 5600
 
 /**
  * Locks scroll while the brand intro writes in AND the 3D Hero stage compiles & warms
- * behind the opaque curtain. Once both are ready, triggers the smooth upward rise +
- * gradual opacity fade and unlocks scroll immediately so first scroll is 100% lag-free.
+ * behind the opaque overlay. Once both are ready, triggers the smooth dissolve exit
+ * and unlocks scroll immediately so first scroll is 100% lag-free.
  */
 export function usePreloaderLock(
   shellRef: React.RefObject<HTMLDivElement | null>,

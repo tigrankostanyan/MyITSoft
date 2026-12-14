@@ -69,7 +69,7 @@ function ContactPage() {
   }, [])
 
   return (
-    <div className="bg-site-ambient min-h-screen overflow-x-clip text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#050811] text-white">
       <Navbar activePage="shop" />
 
       <main>

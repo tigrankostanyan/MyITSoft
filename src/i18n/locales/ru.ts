@@ -5,6 +5,9 @@ export const ru: SiteTranslations = {
     contactTitle: 'Связаться с нами — MyITSoft',
     contactDescription:
       'Свяжитесь с MyITSoft для разработки веб-сайтов, мобильных приложений, автоматизации бизнеса и AI-решений. Ереван, ул. Мовсеса Хоренаци, 15.',
+    worksTitle: 'Наши работы — MyITSoft',
+    worksDescription:
+      'Веб-сайты, интернет-магазины, цифровые платформы и системы автоматизации бизнеса, созданные командой MyITSoft.',
   },
   preloader: {
     subtitle: '3D ВЕБ-САЙТЫ · CRM/ERP · AI-БОТЫ · АВТОМАТИЗАЦИЯ БИЗНЕСА',
@@ -14,6 +17,7 @@ export const ru: SiteTranslations = {
     mainNavAria: 'Главная навигация',
     backToTopAria: 'Вернуться наверх',
     homeAria: 'Главная страница',
+    works: 'Работы',
     contact: 'Контакты',
     call: 'Позвонить',
     callAriaPrefix: 'Позвонить:',
@@ -25,6 +29,7 @@ export const ru: SiteTranslations = {
     mobileTabs: {
       home: 'Главная',
       services: 'Решения',
+      works: 'Работы',
       team: 'Команда',
       contact: 'Контакты',
     },
@@ -182,8 +187,7 @@ export const ru: SiteTranslations = {
   },
   services: {
     title: 'Наши услуги',
-    tagline:
-      'Анализируем, проектируем и тестируем каждое решение, опираясь на передовой опыт и современные технологии.',
+    tagline: 'Что мы создаём.',
     footerPrompt: 'ВЫБЕРИТЕ НАПРАВЛЕНИЕ, ЧТОБЫ УВИДЕТЬ ПОДРОБНОСТИ',
     ctaButton: 'ОБСУДИТЬ ВАШУ ЗАДАЧУ',
     items: [
@@ -332,8 +336,9 @@ export const ru: SiteTranslations = {
     contactHeading: 'Контакты и офис',
     navLinks: {
       home: 'Главная',
-      solutions: 'Решения',
+      solutions: 'О нас',
       services: 'Услуги',
+      works: 'Наши работы',
       team: 'Команда',
       faq: 'FAQ',
       contact: 'Связаться с нами',
@@ -481,6 +486,38 @@ export const ru: SiteTranslations = {
         'Современный корпоративный сайт на армянском, русском и английском языках с удобной панелью управления, системой приёма заявок и высокой безопасностью.',
       ingredients: ['Поддержка 3 языков', 'Удобное управление CMS', 'Автоматическая маршрутизация заявок', 'Google Analytics и SEO'],
     },
+  },
+  worksPage: {
+    eyebrow: 'MYITSOFT · ПОРТФОЛИО',
+    title: 'Наши',
+    titleHighlight: 'Работы',
+    subtitle:
+      'Реальные цифровые продукты, созданные для скорости, безупречного дизайна и роста бизнеса. Превью каждого сайта загружается автоматически по ссылке.',
+    stats: [
+      { value: '80+', label: 'Реализованных проектов' },
+      { value: '99.9%', label: 'Стабильный аптайм' },
+      { value: '3D · Web · AI', label: 'Стек технологий' },
+    ],
+    filters: {
+      all: 'Все проекты',
+      websites: 'Веб-сайты',
+      ecommerce: 'Интернет-магазины',
+      platforms: 'Платформы',
+      automation: 'CRM и Автоматизация',
+    },
+    featuredBadge: 'ИЗБРАННЫЙ ПРОЕКТ',
+    liveBadge: 'ЖИВОЙ САЙТ',
+    visitSite: 'Открыть сайт',
+    quickPreview: 'Быстрый просмотр',
+    closePreview: 'Закрыть просмотр',
+    loadingPreview: 'Загрузка превью сайта…',
+    emptyTitle: 'В этой категории пока нет проектов',
+    emptyDesc: 'Выберите другую категорию или свяжитесь с нами для создания похожего решения.',
+    ctaEyebrow: 'СЛЕДУЮЩИЙ ПРОЕКТ МОЖЕТ БЫТЬ ВАШИМ',
+    ctaTitle: 'Готовы создать ваш следующий цифровой продукт?',
+    ctaDesc:
+      'Расскажите о вашей идее — мы продумаем архитектуру, дизайн и чёткий план запуска.',
+    ctaButton: 'ОБСУДИТЬ ПРОЕКТ',
   },
   notFound: {
     badge: 'MYITSOFT · ОШИБКА 404',

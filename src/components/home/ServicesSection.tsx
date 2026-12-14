@@ -1,174 +1,220 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useRef } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { clamp01 } from '~/lib/scroll-math'
 import { useTranslations } from '~/store/ui-store'
-import { ServiceRow } from './services/ServiceRow'
-import { SERVICES, type ServiceDiscipline } from './services/servicesData'
-import { useServicesChoreography } from './services/useServicesChoreography'
+import { SERVICES } from './services/servicesData'
 
 interface ServicesSectionProps {
   onJumpTo: (id: string) => void
 }
 
+const CARD_SURFACE =
+  'bg-[#0a1124]/72 backdrop-blur-2xl backdrop-saturate-150'
+
+function splitTwoLineTitle(title: string): [string, string] {
+  const words = title.trim().split(/\s+/)
+  if (words.length <= 1) return [title, '']
+  return [words[0] ?? '', words.slice(1).join(' ')]
+}
+
+/**
+ * Sticky stacking deck cards for Services (inspired by services.mp4).
+ * Each card sticks cleanly while the next glides over it, subtly scaling the
+ * underneath cards back for crisp 3D depth with zero dead scroll at the end.
+ */
 export const ServicesSection = memo(function ServicesSection({
   onJumpTo,
 }: ServicesSectionProps) {
   const { t } = useTranslations()
-  const runwayRef = useRef<HTMLElement>(null)
-  const pageFrameRef = useRef<HTMLDivElement>(null)
-  const frameBorderRef = useRef<HTMLDivElement>(null)
-  const headerWrapRef = useRef<HTMLDivElement>(null)
-  const taglineRef = useRef<HTMLDivElement>(null)
-  const bottomDividerRef = useRef<HTMLDivElement>(null)
-  const footerRef = useRef<HTMLDivElement>(null)
-  const progressBarRef = useRef<HTMLDivElement>(null)
-
-  const dividerRefs = useRef<(HTMLDivElement | null)[]>([])
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([])
-  const titleMaskRefs = useRef<(HTMLDivElement | null)[]>([])
-  const capsRefs = useRef<(HTMLDivElement | null)[]>([])
-  const arrowRefs = useRef<(HTMLSpanElement | null)[]>([])
-
-  const [isDesktop, setIsDesktop] = useState(true)
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
-  const [scrollActiveIdx, setScrollActiveIdx] = useState<number | null>(null)
+  const slotRefs = useRef<(HTMLDivElement | null)[]>([])
+  const cardRefs = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
-    const mql = window.matchMedia('(min-width: 1024px)')
-    const sync = () => setIsDesktop(mql.matches)
-    sync()
-    mql.addEventListener('change', sync)
-    return () => mql.removeEventListener('change', sync)
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    let rafId = 0
+
+    const updateStackDepth = () => {
+      rafId = 0
+      const vh = window.innerHeight || 900
+      const count = SERVICES.length
+
+      for (let i = 0; i < count; i++) {
+        const card = cardRefs.current[i]
+        if (!card) continue
+
+        // Accumulate depth push from every subsequent card that has risen up over card i
+        let depth = 0
+        for (let j = i + 1; j < count; j++) {
+          const nextSlot = slotRefs.current[j]
+          if (!nextSlot) continue
+          const rect = nextSlot.getBoundingClientRect()
+          const startY = vh * 0.92
+          const endY = 120 + j * 18
+          const p = clamp01((startY - rect.top) / Math.max(1, startY - endY))
+          depth += p
+        }
+
+        const scale = Math.max(0.86, 1 - depth * 0.042)
+        const brightness = Math.max(0.68, 1 - depth * 0.1)
+        const blurPx = Math.min(4.5, depth * 1.8)
+        card.style.transform = `scale(${scale.toFixed(4)})`
+        card.style.filter =
+          blurPx > 0.05
+            ? `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`
+            : `brightness(${brightness.toFixed(3)})`
+      }
+    }
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateStackDepth)
+      }
+    }
+
+    updateStackDepth()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
-
-  const choreographyRefs = useMemo(
-    () => ({
-      runwayRef,
-      pageFrameRef,
-      frameBorderRef,
-      headerWrapRef,
-      taglineRef,
-      bottomDividerRef,
-      footerRef,
-      progressBarRef,
-      dividerRefs,
-      rowRefs,
-      titleMaskRefs,
-      capsRefs,
-      arrowRefs,
-    }),
-    [],
-  )
-
-  useServicesChoreography(isDesktop, choreographyRefs, setScrollActiveIdx)
-
-  const handleRowMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`)
-    e.currentTarget.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`)
-  }, [])
-
-  const activeIdx = hoveredIdx !== null ? hoveredIdx : scrollActiveIdx
-  const activeService = activeIdx !== null ? SERVICES[activeIdx] : SERVICES[0]
-
-  const renderRow = (service: ServiceDiscipline, idx: number) => (
-    <ServiceRow
-      service={service}
-      idx={idx}
-      isActive={activeIdx === idx}
-      isHovered={hoveredIdx === idx}
-      onJumpTo={onJumpTo}
-      onHoverChange={setHoveredIdx}
-      onMouseMove={handleRowMouseMove}
-      rowRefs={rowRefs}
-      titleMaskRefs={titleMaskRefs}
-      capsRefs={capsRefs}
-      arrowRefs={arrowRefs}
-    />
-  )
 
   return (
     <section
       id="services"
-      ref={runwayRef}
-      className="relative overflow-x-clip border-t border-white/10 bg-[#05070e] h-[250vh] sm:h-[280vh] lg:h-[360vh]"
+      className="relative border-t border-white/10 bg-[#050812] py-20 sm:py-28 lg:py-32"
     >
-      <div
-        className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden"
-        style={{ perspective: '1650px', contain: 'layout paint' }}
-      >
-        <div
-          ref={pageFrameRef}
-          className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#05070e] pt-[66px] pb-[88px] min-[576px]:pt-20 min-[576px]:pb-6 lg:py-0 will-change-transform"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-            style={{ contain: 'layout paint' }}
-          >
-            <div
-              className="absolute inset-0"
-              style={{
-                background: `radial-gradient(ellipse 85% 58% at 88% 24%, rgba(${activeService.accentRgb}, 0.13) 0%, rgba(${activeService.accentRgb}, 0.055) 38%, rgba(${activeService.accentRgb}, 0.015) 66%, transparent 100%), radial-gradient(ellipse 80% 54% at 12% 88%, rgba(${activeService.accentRgb}, 0.09) 0%, rgba(${activeService.accentRgb}, 0.035) 40%, transparent 100%)`,
-              }}
-            />
+      <div className="site-container">
+        {/* Clean Editorial Intro Header (services.mp4 00:00 style) */}
+        <div className="mb-10 max-w-3xl sm:mb-12 lg:mb-14">
+          <div className="mb-4 inline-flex items-center gap-2 font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#38bdf8] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_10px_#00e5ff]" />
+            <span>{t.services.title}</span>
           </div>
 
-          <div
-            ref={frameBorderRef}
-            aria-hidden="true"
-            className="pointer-events-none hidden"
-          />
+          <h2 className="font-display text-[clamp(1.75rem,4.4vw,3.9rem)] leading-[1.06] tracking-[-0.025em] text-white">
+            {t.services.tagline}
+          </h2>
+        </div>
 
-          <div className="site-container relative z-20 flex h-full flex-col justify-between gap-2 sm:gap-4 lg:gap-0 lg:pt-[88px] lg:pb-5 xl:pt-[96px] xl:pb-6">
-            <div className="flex flex-col gap-1 sm:gap-2.5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        {/* Sticky Stacking Deck */}
+        <div className="relative space-y-6 sm:space-y-8 lg:space-y-10">
+          {SERVICES.map((service, idx) => {
+            const tr = t.services.items[idx]
+            const localized = tr ? { ...service, ...tr } : service
+            const [line1, line2] = splitTwoLineTitle(localized.title)
+            const stickyTopPx = 92 + idx * 18
+
+            return (
               <div
-                ref={headerWrapRef}
-                className="will-change-transform"
-                style={{ transformOrigin: 'left center' }}
+                key={service.id}
+                ref={(el) => {
+                  slotRefs.current[idx] = el
+                }}
+                style={{
+                  top: `${stickyTopPx}px`,
+                  zIndex: 10 + idx,
+                }}
+                className="sticky"
               >
-                <h2 className="font-heading text-[clamp(1.25rem,min(4.2vw,5vh),3.85rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-white">
-                  {t.services.title}
-                  <span
+                <article
+                  ref={(el) => {
+                    cardRefs.current[idx] = el
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onJumpTo('get-started')}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      onJumpTo('get-started')
+                    }
+                  }}
+                  style={{ transformOrigin: 'center top' }}
+                  className={`group relative flex min-h-[320px] cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border border-white/15 ${CARD_SURFACE} p-6 shadow-[0_-18px_50px_-14px_rgba(0,0,0,0.75),0_30px_80px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-300 hover:border-white/28 will-change-transform sm:min-h-[380px] sm:rounded-[32px] sm:p-9 lg:min-h-[430px] lg:p-12`}
+                >
+                  {/* Top hairline specular rim */}
+                  <div
                     aria-hidden="true"
-                    className="ml-1.5 inline-block h-2 w-2 align-baseline bg-[#00e5ff] shadow-[0_0_18px_rgba(0,229,255,0.85)] sm:h-3 sm:w-3 lg:h-3.5 lg:w-3.5"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
                   />
-                </h2>
-              </div>
 
-              <div ref={taglineRef} className="max-w-lg lg:text-right will-change-transform">
-                <p className="text-[10.5px] leading-snug text-white/55 min-[380px]:text-[11px] sm:text-xs md:text-sm sm:leading-relaxed">
-                  {t.services.tagline}
-                </p>
-              </div>
-            </div>
+                  {/* Soft corner accent glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full blur-[90px] opacity-45 transition-opacity duration-500 group-hover:opacity-70"
+                    style={{
+                      background: `radial-gradient(circle, rgba(${service.accentRgb}, 0.55) 0%, transparent 70%)`,
+                    }}
+                  />
 
-            <div className="my-1.5 flex flex-1 flex-col justify-center sm:my-2.5 lg:my-0">
-              {SERVICES.map((service, idx) => {
-                const tr = t.services.items[idx]
-                const localizedService = tr ? { ...service, ...tr } : service
-                return (
-                  <div key={service.id}>
-                    <div
-                      ref={(el) => {
-                        dividerRefs.current[idx] = el
-                      }}
-                      aria-hidden="true"
-                      className="h-px w-full origin-left bg-white/[0.09] will-change-transform"
-                    />
-                    {renderRow(localizedService, idx)}
+                  {/* Top Row: Two-line Display Headline + Large Index & Arrow */}
+                  <div className="relative z-10 flex items-start justify-between gap-6">
+                    <h3 className="font-display text-[clamp(1.85rem,4.8vw,4.4rem)] leading-[1.02] tracking-[-0.025em]">
+                      <span className="block text-white">{line1}</span>
+                      {line2 && (
+                        <span className="block text-[#8da2c7] transition-colors duration-300 group-hover:text-[#bae6fd]">
+                          {line2}
+                        </span>
+                      )}
+                    </h3>
+
+                    <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+                      <span
+                        className="font-display text-2xl leading-none tracking-[-0.04em] tabular-nums sm:text-4xl lg:text-5xl"
+                        style={{ color: service.accent }}
+                      >
+                        {service.index}
+                      </span>
+
+                      <span
+                        aria-hidden="true"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-white/[0.06] text-white transition-all duration-300 group-hover:scale-105 group-hover:border-white group-hover:bg-white group-hover:text-[#081024] sm:h-13 sm:w-13"
+                      >
+                        <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
                   </div>
-                )
-              })}
-              <div
-                ref={bottomDividerRef}
-                aria-hidden="true"
-                className="h-px w-full origin-left bg-white/[0.09] will-change-transform"
-              />
-            </div>
-          </div>
+
+                  {/* Bottom Row: Capabilities Strip + Hairline + Subtitle/Description */}
+                  <div className="relative z-10 mt-14 sm:mt-20">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-5 text-xs font-semibold tracking-wide text-white/85 sm:gap-x-7 sm:text-[13.5px]">
+                      {localized.capabilities.map((cap) => (
+                        <span
+                          key={cap}
+                          className="transition-colors duration-200 group-hover:text-white"
+                        >
+                          {cap}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="border-t border-white/14 pt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                      <p className="max-w-2xl font-mono-tech text-[11px] font-medium tracking-[0.14em] text-sky-200/70 uppercase sm:text-xs">
+                        {localized.subtitle}
+                      </p>
+
+                      <span className="inline-flex items-center gap-1.5 font-heading text-xs font-bold tracking-[0.1em] text-[#38bdf8] uppercase">
+                        <span>{t.services.ctaButton}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>
   )
 })
+
 export default ServicesSection

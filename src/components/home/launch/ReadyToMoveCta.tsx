@@ -1,23 +1,35 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check } from 'lucide-react'
-import { useCartStore } from '~/store/cart-store'
-import { useTranslations, useUIStore } from '~/store/ui-store'
+import { ArrowRight, Check, Loader2 } from 'lucide-react'
+import { submitLead } from '~/lib/submitLead'
+import { useTranslations } from '~/store/ui-store'
 
 const AuditSubscribeForm = memo(function AuditSubscribeForm({
   onSubscribed,
 }: {
   onSubscribed: () => void
 }) {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const [email, setEmail] = useState('')
-  const applyPromo = useCartStore((s) => s.applyPromo)
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email.trim()) return
-    setEmail('')
-    applyPromo('MYIT20')
-    onSubscribed()
+    const trimmed = email.trim()
+    if (!trimmed || submitting) return
+    setSubmitting(true)
+    try {
+      await submitLead({
+        data: {
+          type: 'audit',
+          email: trimmed,
+          locale,
+        },
+      })
+      setEmail('')
+      onSubscribed()
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -39,10 +51,15 @@ const AuditSubscribeForm = memo(function AuditSubscribeForm({
       />
       <button
         type="submit"
+        disabled={submitting}
         aria-label={t.launch.readyCta.submitLabel}
-        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#0f172a] shadow-[0_0_20px_rgba(255,255,255,0.35)] transition hover:scale-105 hover:bg-[#00e5ff] sm:h-11 sm:w-11"
+        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#0f172a] shadow-[0_0_20px_rgba(255,255,255,0.35)] transition hover:scale-105 hover:bg-[#00e5ff] disabled:opacity-60 sm:h-11 sm:w-11"
       >
-        <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+        {submitting ? (
+          <Loader2 className="h-4 w-4 animate-spin sm:h-5 sm:w-5" aria-hidden="true" />
+        ) : (
+          <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+        )}
       </button>
     </form>
   )
@@ -85,7 +102,7 @@ useEffect(() => {
     <div
       id="footer-audit"
       ref={sectionRef}
-      className="relative flex min-h-0 flex-col items-center justify-center overflow-hidden bg-[#060913] px-4 py-14 text-center sm:min-h-[76vh] sm:py-28"
+      className="relative flex min-h-0 flex-col items-center justify-center overflow-hidden bg-[#060913] px-4 py-14 text-center sm:min-h-[54vh] sm:py-20"
     >
       <div
         aria-hidden="true"

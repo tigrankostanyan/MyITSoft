@@ -15,7 +15,7 @@ export default defineConfig({
     allowedHosts: true,
   },
   optimizeDeps: {
-    include: ['three', '@react-three/fiber', '@react-three/drei', 'lenis'],
+    include: ['lenis'],
   },
   // tanstackStart must come before viteReact
   plugins: [
@@ -25,12 +25,11 @@ export default defineConfig({
     nitro({
       compressPublicAssets: { gzip: true, brotli: true },
       prerender: {
-        routes: ['/', '/contact'],
+        routes: ['/', '/works', '/cases', '/contact'],
       },
       routeRules: {
         '/assets/**': { headers: STATIC_CACHE_HEADERS },
         '/images/**': { headers: STATIC_CACHE_HEADERS },
-        '/models/**': { headers: STATIC_CACHE_HEADERS },
         '/myitsoft-logo.webp': { headers: STATIC_CACHE_HEADERS },
         '/myitsoft-logo.png': { headers: STATIC_CACHE_HEADERS },
         '/myitsoft-logo-icon.png': { headers: STATIC_CACHE_HEADERS },

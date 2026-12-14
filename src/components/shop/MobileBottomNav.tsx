@@ -1,6 +1,6 @@
 import { memo, useCallback, useRef, useState } from 'react'
 import { useLocation, useNavigate } from '@tanstack/react-router'
-import { Home, Layers, Mail } from 'lucide-react'
+import { Briefcase, Home, Layers, Mail } from 'lucide-react'
 import { useTranslations } from '~/store/ui-store'
 import { MobileDockSvg } from './mobile-nav/MobileDockSvg'
 import {
@@ -12,7 +12,7 @@ import {
 import { type BottomNavTab, useMobileNavSpy } from './mobile-nav/useMobileNavSpy'
 
 interface MobileBottomNavProps {
-  activePage?: 'home' | 'shop'
+  activePage?: 'home' | 'shop' | 'works'
   onJumpTo?: (id: string) => void
   onSearchClick?: () => void
   onWishlistClick?: () => void
@@ -24,6 +24,7 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'home', icon: Home },
   { id: 'services', icon: Layers },
+  { id: 'works', icon: Briefcase },
   { id: 'contact', icon: Mail },
 ]
 
@@ -34,9 +35,15 @@ export const MobileBottomNav = memo(function MobileBottomNav({
   const location = useLocation()
   const navigate = useNavigate()
   const isContactPage = location.pathname.startsWith('/contact')
+  const isWorksPage = location.pathname.startsWith('/works')
+  const fixedTab: BottomNavTab | null = isContactPage
+    ? 'contact'
+    : isWorksPage
+      ? 'works'
+      : null
 
   const [selectedTab, setSelectedTab] = useState<BottomNavTab>(
-    isContactPage ? 'contact' : 'home',
+    fixedTab ?? 'home',
   )
   const navRef = useRef<HTMLDivElement>(null)
   const fillPathRef = useRef<SVGPathElement>(null)
@@ -45,14 +52,14 @@ export const MobileBottomNav = memo(function MobileBottomNav({
   const orbRef = useRef<HTMLDivElement>(null)
   const manualLockUntilRef = useRef(0)
 
-  const activeTab: BottomNavTab = isContactPage ? 'contact' : selectedTab
+  const activeTab: BottomNavTab = fixedTab ?? selectedTab
   const activeIndex = Math.max(
     0,
     NAV_ITEMS.findIndex((item) => item.id === activeTab),
   )
 
   const barWidth = useMobileNavSpy({
-    isContactPage,
+    fixedTab,
     itemCount: NAV_ITEMS.length,
     activeIndex,
     navRef,
@@ -102,6 +109,15 @@ export const MobileBottomNav = memo(function MobileBottomNav({
     manualLockUntilRef.current = Date.now() + 1200
     setSelectedTab(id)
 
+    if (id === 'works') {
+      if (isWorksPage) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        void navigate({ to: '/works' })
+      }
+      return
+    }
+
     if (id === 'contact') {
       if (isContactPage) {
         window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -113,7 +129,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({
 
     const targetSection = id === 'home' ? 'hero' : id
 
-    if (isContactPage) {
+    if (fixedTab !== null) {
       void navigate({ to: '/' }).then(() => {
         if (targetSection !== 'hero') {
           window.setTimeout(() => {
@@ -168,7 +184,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({
         </div>
 
         <div
-          className="relative z-20 grid h-full grid-cols-3"
+          className="relative z-20 grid h-full grid-cols-4"
           style={{ paddingInline: `${SIDE_PAD}px` }}
         >
           {NAV_ITEMS.map((item) => {

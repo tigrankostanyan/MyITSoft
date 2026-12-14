@@ -33,7 +33,7 @@ export const LaunchSequenceSection = memo(function LaunchSequenceSection() {
 
   return (
     <section id="get-started" className="relative overflow-x-clip border-t border-white/10 bg-[#060913]">
-      <div ref={runwayRef} className="relative h-[220vh] sm:h-[260vh] lg:h-[310vh]">
+      <div ref={runwayRef} className="relative h-[180vh] sm:h-[205vh] lg:h-[230vh]">
         <div
           className="sticky top-0 flex h-screen w-full items-center overflow-hidden bg-[#060913] pt-[74px] pb-[88px] min-[380px]:pt-[78px] min-[380px]:pb-[94px] min-[576px]:pt-20 min-[576px]:pb-6 lg:pb-0"
           style={{ contain: 'layout paint' }}

@@ -1,10 +1,11 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Cpu } from 'lucide-react'
+import { ArrowRight, Briefcase, Layers, Users } from 'lucide-react'
 import { useTranslations } from '~/store/ui-store'
-import { HeroFloatingTechLogos } from './HeroFloatingTechLogos'
-import { Hero3DStage } from './hero/Hero3DStage'
+import { HeroTiltedMosaic } from './hero/HeroTiltedMosaic'
 import { HeroWhySection } from './hero/HeroWhySection'
+import { HeroMarqueeShowcase } from './hero/HeroMarqueeShowcase'
+import { HeroInteractiveFeature } from './hero/HeroInteractiveFeature'
 
 interface HeroSectionProps {
   heroTrackRef: React.RefObject<HTMLDivElement | null>
@@ -17,99 +18,170 @@ interface HeroSectionProps {
   onOpenInspector?: (id: string) => void
 }
 
+/**
+ * Video-inspired kinetic hero + glowing pillars + tilted dual marquee + interactive showcase,
+ * using MyITSoft's bold Archivo Black display typography and full 1600px site-container alignment.
+ */
 export const HeroSection = memo(function HeroSection({
   heroTrackRef,
-  scrollProgressRef,
-  heroLogoRefs,
-  heroDarkenRef,
-  heroContentRef,
   onJumpTo,
   onHeroReady,
 }: HeroSectionProps) {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      onHeroReady?.()
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [onHeroReady])
+
+  const stripCopy =
+    locale === 'hy'
+      ? {
+          statLabel: 'Իրականացված համակարգեր',
+          statValue: '80+',
+          action1Title: 'Ընտրել լուծումը հիմա',
+          action1Sub: 'Վեբ · CRM/ERP · AI Բոտեր',
+          action2Title: 'Դիտել մեր աշխատանքները',
+          action2Sub: 'Իրական նախագծեր և կայքեր',
+        }
+      : locale === 'ru'
+        ? {
+            statLabel: 'Реализованных систем',
+            statValue: '80+',
+            action1Title: 'Подобрать решение',
+            action1Sub: 'Веб · CRM/ERP · AI-боты',
+            action2Title: 'Смотреть наши работы',
+            action2Sub: 'Реальные проекты и сайты',
+          }
+        : {
+            statLabel: 'Delivered systems',
+            statValue: '80+',
+            action1Title: 'Build your platform',
+            action1Sub: 'Web · CRM/ERP · AI Agents',
+            action2Title: 'Explore our works',
+            action2Sub: 'Live websites & case studies',
+          }
 
   return (
-    <div ref={heroTrackRef} id="hero" className="relative overflow-x-clip">
-      <div
-        className="pointer-events-none sticky top-0 z-20 h-screen w-full overflow-hidden"
-        style={{ contain: 'layout paint' }}
-      >
-        <div
-          ref={heroDarkenRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[#050812] opacity-0 will-change-[opacity]"
-        />
-        <Hero3DStage scrollProgressRef={scrollProgressRef} onReady={onHeroReady} />
-      </div>
-
-      <section className="bg-royal-hero relative -mt-[100vh] flex min-h-screen flex-col justify-between overflow-x-clip pt-20 pb-28 min-[576px]:pt-24 min-[576px]:pb-10 md:pt-28">
+    <div ref={heroTrackRef} id="hero" className="relative overflow-x-clip bg-[#070b16]">
+      {/* FOLD 1 (00:00–00:01): Split Kinetic Hero + Full-Bleed Opposite-Tilt Mosaic */}
+      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28 pb-10 sm:pt-32 sm:pb-12">
+        {/* Ambient radial light */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0d1220]"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 62% 55% at 18% 28%, rgba(37, 99, 235, 0.22) 0%, rgba(0, 229, 255, 0.06) 45%, transparent 72%)',
+          }}
         />
-        <HeroFloatingTechLogos logoScrollRefs={heroLogoRefs} />
-        <div className="site-container flex flex-1 flex-col justify-end md:justify-center">
-          <div className="h-[30vh] min-h-[175px] max-h-[245px] shrink-0 md:hidden" aria-hidden="true" />
 
-          <div
-            ref={heroContentRef}
-            className="relative z-30 max-w-5xl will-change-[transform,opacity]"
-          >
-            <div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md sm:mb-5 sm:px-3.5 sm:py-1.5">
-              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[#00e5ff] sm:h-2 sm:w-2" />
-              <span className="truncate font-mono-tech text-[8.5px] font-bold tracking-[0.1em] text-white uppercase min-[360px]:text-[10px] sm:text-[11px] sm:tracking-[0.14em]">
+        {/* Full-bleed right-side opposite-tilt mosaic with seamless dissolves */}
+        <HeroTiltedMosaic />
+
+        <div className="site-container relative z-20 flex flex-1 items-center py-8 lg:py-12">
+          <div className="max-w-2xl xl:max-w-3xl">
+            <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[#00e5ff] shadow-[0_0_10px_#00e5ff]" />
+              <span className="truncate font-mono-tech text-[10px] font-bold tracking-[0.16em] text-[#bae6fd] uppercase">
                 {t.hero.pill}
               </span>
             </div>
 
-            <h1 className="font-display text-[clamp(1.65rem,4.6vw,4.35rem)] leading-[1.03] tracking-[-0.02em] text-white drop-shadow-[0_8px_32px_rgba(2,6,23,0.45)]">
-              <span className="block sm:whitespace-nowrap">{t.hero.titleLine1}</span>
-              <span className="block bg-gradient-to-r from-[#bae6fd] via-[#7dd3fc] to-[#38bdf8] bg-clip-text pb-[0.06em] text-transparent sm:whitespace-nowrap">
+            <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.9rem)] leading-[0.98] tracking-[-0.02em] text-white uppercase">
+              <span className="block">{t.hero.titleLine1}</span>
+              <span className="mt-1 block bg-gradient-to-r from-[#bae6fd] via-[#38bdf8] to-[#00e5ff] bg-clip-text pb-[0.06em] text-transparent">
                 {t.hero.titleLine2}
               </span>
             </h1>
 
-            <p className="mt-3.5 max-w-md text-[12.5px] leading-relaxed text-white/80 min-[360px]:text-[13px] sm:mt-6 sm:text-base">
+            <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/70 sm:text-base">
               {t.hero.subtitle}
             </p>
 
-            <div className="relative z-30 mt-4 flex flex-wrap items-center gap-2 min-[360px]:gap-2.5 sm:mt-8 sm:gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10">
               <Link
                 to="/contact"
-                className="group flex items-center gap-2 rounded-full bg-white px-4 py-2.5 font-heading text-[10.5px] font-bold tracking-[0.06em] text-[#0f172a] uppercase shadow-xl shadow-black/30 transition hover:bg-[#2563eb] hover:text-white min-[360px]:gap-2.5 min-[360px]:px-5 min-[360px]:py-3 min-[360px]:text-[11px] sm:gap-3 sm:px-7 sm:py-4 sm:text-xs sm:tracking-[0.1em] cursor-pointer"
+                className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 font-heading text-xs font-bold tracking-[0.1em] text-[#081024] uppercase shadow-[0_18px_48px_-10px_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-[#2563eb] hover:text-white"
               >
                 <span>{t.hero.ctaPrimary}</span>
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0f172a] text-white transition group-hover:bg-white group-hover:text-[#0f172a] sm:h-6 sm:w-6">
-                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#081024] text-white transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-[#081024]">
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </Link>
 
               <button
                 type="button"
-                onClick={() => onJumpTo('get-started')}
-                className="flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3.5 py-2.5 font-heading text-[10.5px] font-bold tracking-[0.05em] text-white uppercase backdrop-blur-md transition hover:border-[#00e5ff] hover:bg-[#00e5ff]/15 min-[360px]:gap-2 min-[360px]:px-4 min-[360px]:py-3 min-[360px]:text-[11px] sm:px-6 sm:py-4 sm:text-xs sm:tracking-[0.08em] cursor-pointer"
+                onClick={() => onJumpTo('shop')}
+                className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-[#0b1328]/70 px-6 py-4 font-heading text-xs font-bold tracking-[0.08em] text-white/90 uppercase backdrop-blur-md transition hover:border-[#38bdf8]/60 hover:bg-[#38bdf8]/15 hover:text-white cursor-pointer"
               >
-                <Cpu className="h-3.5 w-3.5 shrink-0 text-[#00e5ff] sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>{t.hero.ctaSecondary}</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div className="site-container relative z-30 mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 sm:pt-5">
-          <div className="font-mono-tech text-[9px] tracking-[0.1em] text-white/65 uppercase min-[380px]:text-[10px] sm:text-[11px] sm:tracking-[0.12em]">
-            {t.hero.bottomStrip}
+        {/* Bottom 3-Column Metric & Quick-Action Strip aligned cleanly to full site-container */}
+        <div className="site-container relative z-20 mt-6">
+          <div className="grid grid-cols-1 gap-4 border-t border-white/[0.09] pt-6 sm:grid-cols-3 sm:gap-8">
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#38bdf8]">
+                <Users className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <div className="font-mono-tech text-[10px] tracking-[0.14em] text-white/50 uppercase">
+                  {stripCopy.statLabel}
+                </div>
+                <div className="font-display text-2xl tracking-tight text-white tabular-nums">
+                  {stripCopy.statValue}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onJumpTo('shop')}
+              className="group flex items-center gap-4 rounded-2xl p-1.5 text-left transition hover:bg-white/[0.04] cursor-pointer"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/25 bg-[#38bdf8]/12 text-[#38bdf8] transition group-hover:scale-105">
+                <Layers className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <div className="font-heading text-base font-bold text-white transition group-hover:text-[#7dd3fc]">
+                  {stripCopy.action1Title}
+                </div>
+                <div className="text-xs text-white/55">{stripCopy.action1Sub}</div>
+              </div>
+            </button>
+
+            <Link
+              to="/works"
+              className="group flex items-center gap-4 rounded-2xl p-1.5 text-left transition hover:bg-white/[0.04]"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#818cf8]/25 bg-[#818cf8]/12 text-[#818cf8] transition group-hover:scale-105">
+                <Briefcase className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <div className="font-heading text-base font-bold text-white transition group-hover:text-[#a5b4fc]">
+                  {stripCopy.action2Title}
+                </div>
+                <div className="text-xs text-white/55">{stripCopy.action2Sub}</div>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
-      <div
-        className="pointer-events-none relative h-[52vh] bg-gradient-to-b from-[#0d1220] via-[#0c1428] to-[#0d1220] sm:h-[60vh] md:h-[68vh]"
-        aria-hidden="true"
-        style={{ contain: 'layout paint style' }}
-      />
-
+      {/* FOLD 2 (00:02–00:03): 3-Column Glowing Circular Icon Medallions with Scroll Reveal */}
       <HeroWhySection />
+
+      {/* FOLD 3 (00:04–00:05): Diagonally Tilted Dual Opposite-Direction Marquee */}
+      <HeroMarqueeShowcase />
+
+      {/* FOLD 4 (00:06–00:07): Asymmetric Interactive Feature Showcase -> flows into Solutions Hands */}
+      <HeroInteractiveFeature onJumpTo={onJumpTo} />
     </div>
   )
 })

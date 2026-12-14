@@ -73,10 +73,13 @@ export const ServiceRow = memo(function ServiceRow({
       />
 
       <div className="relative z-10 flex items-center justify-between gap-4 px-2 sm:px-3 lg:contents">
-        <div className="hidden lg:col-span-1 lg:block lg:pl-3">
+        <div className="hidden lg:col-span-1 lg:flex lg:items-center lg:pl-3">
           <span
-            className="font-mono-tech text-xs font-bold tracking-[0.14em] transition-colors duration-300"
-            style={{ color: isActive ? service.accent : 'rgba(255,255,255,0.58)' }}
+            className="font-display text-3xl leading-none tracking-[-0.04em] tabular-nums transition-all duration-300 xl:text-4xl 2xl:text-[44px]"
+            style={{
+              color: isActive ? service.accent : 'rgba(255,255,255,0.26)',
+              textShadow: isActive ? `0 0 26px ${service.glow}` : 'none',
+            }}
           >
             {service.index}
           </span>
@@ -104,10 +107,10 @@ export const ServiceRow = memo(function ServiceRow({
                 isActive ? 'translate-x-[18px]' : 'translate-x-0'
               }`}
             >
-              <div className="flex items-center gap-2 lg:block">
+              <div className="flex items-baseline gap-2.5 lg:block">
                 <span
-                  className="font-mono-tech text-[10px] font-bold tracking-[0.12em] lg:hidden"
-                  style={{ color: isActive ? service.accent : 'rgba(255,255,255,0.58)' }}
+                  className="font-display text-lg leading-none tracking-[-0.03em] tabular-nums transition-colors duration-300 min-[380px]:text-xl sm:text-2xl lg:hidden"
+                  style={{ color: isActive ? service.accent : 'rgba(255,255,255,0.32)' }}
                 >
                   {service.index}
                 </span>
