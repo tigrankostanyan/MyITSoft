@@ -36,15 +36,15 @@ export const LanguageSwitcher = memo(function LanguageSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/14 bg-white/[0.06] px-2.5 font-mono-tech text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-md transition hover:border-[#38bdf8]/55 hover:bg-white/[0.12] min-[380px]:h-9 min-[380px]:gap-1.5 min-[380px]:px-3 min-[576px]:h-auto min-[576px]:rounded-full min-[576px]:px-3 min-[576px]:py-2 min-[576px]:text-[11px] cursor-pointer"
+        className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/14 bg-white/[0.06] px-2.5 font-mono-tech text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-md transition hover:border-[#3b9eff]/55 hover:bg-white/[0.12] min-[380px]:h-9 min-[380px]:gap-1.5 min-[380px]:px-3 min-[576px]:h-auto min-[576px]:rounded-full min-[576px]:px-3 min-[576px]:py-2 min-[576px]:text-[11px] cursor-pointer"
       >
-        <Globe className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+        <Globe className="h-3.5 w-3.5 shrink-0 text-[#3b9eff]" aria-hidden="true" />
         <span className="sr-only">Language: </span>
         <span>{LOCALE_LABELS[locale]}</span>
         <ChevronDown
           aria-hidden="true"
           className={`h-3 w-3 shrink-0 text-white/60 transition-transform duration-200 ${
-            open ? 'rotate-180 text-[#00e5ff]' : ''
+            open ? 'rotate-180 text-[#3b9eff]' : ''
           }`}
         />
       </button>
@@ -53,7 +53,7 @@ export const LanguageSwitcher = memo(function LanguageSwitcher() {
         <div
           role="listbox"
           aria-label="Language"
-          className="absolute top-[calc(100%+6px)] right-0 z-50 min-w-[92px] overflow-hidden rounded-xl border border-sky-300/25 bg-[#091226]/95 p-1 shadow-[0_16px_40px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+          className="absolute top-[calc(100%+6px)] right-0 z-50 min-w-[92px] overflow-hidden rounded-xl border border-blue-300/25 bg-[#091226]/95 p-1 shadow-[0_16px_40px_rgba(0,0,0,0.75)] backdrop-blur-xl"
         >
           {LOCALES.map((code) => {
             const isActive = locale === code
@@ -69,13 +69,13 @@ export const LanguageSwitcher = memo(function LanguageSwitcher() {
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 font-mono-tech text-[10.5px] font-bold tracking-wider uppercase transition cursor-pointer ${
                   isActive
-                    ? 'bg-[#38bdf8]/20 text-[#00e5ff]'
+                    ? 'bg-[#3b9eff]/20 text-[#3b9eff]'
                     : 'text-white/75 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 <span>{LOCALE_LABELS[code]}</span>
                 {isActive && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_8px_#00e5ff]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3b9eff] shadow-[0_0_8px_#3b9eff]" />
                 )}
               </button>
             )

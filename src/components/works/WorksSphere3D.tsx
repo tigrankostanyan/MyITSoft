@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Move, Video } from 'lucide-react'
+import { Video } from 'lucide-react'
 import type { WorkProject } from '~/data/works'
 import type { Locale } from '~/i18n/types'
 import { extractDomain } from '~/lib/sitePreview'
@@ -117,20 +117,17 @@ export const WorksSphere3D = memo(function WorksSphere3D({
           eyebrow: 'Կառուցենք նաև ձերը',
           ctaTitle: 'Պատվիրել զանգ',
           ctaSub: 'Մեկ զանգ՝ հստակ հաջորդ քայլ',
-          hint: 'Քաշեք 360° պտտելու համար · Սեղմեք կայքը բացելու համար',
         }
       : locale === 'ru'
         ? {
             eyebrow: 'Создадим и ваш проект',
             ctaTitle: 'Заказать звонок',
             ctaSub: 'Один звонок — чёткий план действий',
-            hint: 'Тяните для вращения 360° · Нажмите на сайт, чтобы открыть',
           }
         : {
             eyebrow: "Let's build yours",
             ctaTitle: 'Book a call',
             ctaSub: 'One call, a clear next step',
-            hint: 'Drag to orbit 360° · Click any site to browse live',
           }
 
   return (
@@ -141,16 +138,38 @@ export const WorksSphere3D = memo(function WorksSphere3D({
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onPointerLeave={endDrag}
-      className="relative flex h-[calc(100vh-1rem)] min-h-[640px] w-full cursor-grab items-center justify-center overflow-hidden bg-[#03050b] select-none active:cursor-grabbing"
-      style={{ perspective: '920px', touchAction: 'pan-y' }}
+      className="relative flex h-[calc(100vh-1rem)] min-h-[640px] w-full cursor-grab items-center justify-center overflow-hidden bg-[#091022] select-none active:cursor-grabbing"
+      style={{
+        perspective: '920px',
+        touchAction: 'pan-y',
+        backgroundImage: [
+          'radial-gradient(ellipse 62% 52% at 50% 46%, rgba(59,158,255, 0.16) 0%, rgba(37, 99, 235, 0.08) 45%, transparent 74%)',
+          'radial-gradient(ellipse 56% 48% at 12% 15%, rgba(37, 99, 235, 0.22) 0%, transparent 65%)',
+          'radial-gradient(ellipse 52% 45% at 88% 18%, rgba(59,158,255, 0.16) 0%, transparent 62%)',
+          'radial-gradient(ellipse 54% 48% at 22% 88%, rgba(37, 99, 235, 0.15) 0%, transparent 65%)',
+          'radial-gradient(ellipse 50% 42% at 82% 86%, rgba(59,158,255, 0.14) 0%, transparent 65%)',
+          'linear-gradient(160deg, #0d162e 0%, #080e1f 50%, #0b142a 100%)',
+        ].join(', '),
+      }}
     >
-      {/* Subtle dark planetarium vignette */}
+      {/* Subtle luminous dot grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-40"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(147, 197, 253, 0.12) 1px, transparent 1px)',
+          backgroundSize: '30px 30px',
+        }}
+      />
+
+      {/* Soft atmospheric edge vignette */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10"
         style={{
           background:
-            'radial-gradient(ellipse 68% 68% at 50% 50%, transparent 28%, rgba(3, 5, 11, 0.72) 82%, rgba(3, 5, 11, 0.96) 100%)',
+            'radial-gradient(ellipse 72% 70% at 50% 50%, transparent 34%, rgba(5, 9, 20, 0.5) 82%, rgba(5, 9, 20, 0.76) 100%)',
         }}
       />
 
@@ -180,7 +199,7 @@ export const WorksSphere3D = memo(function WorksSphere3D({
                 transform: `translate3d(-50%, -50%, 0) rotateY(${slot.thetaDeg}deg) rotateX(${slot.phiDeg}deg) translateZ(-460px)`,
                 backfaceVisibility: 'hidden',
               }}
-              className="group absolute top-0 left-0 aspect-[16/10] w-[260px] cursor-pointer overflow-hidden rounded-2xl border border-white/18 bg-[#080e1d] shadow-[0_28px_70px_rgba(0,0,0,0.9)] transition-[border-color,box-shadow] duration-300 hover:border-[#38bdf8]/85 hover:shadow-[0_0_45px_rgba(56,189,248,0.45)] sm:w-[330px] lg:w-[370px]"
+              className="group absolute top-0 left-0 aspect-[16/10] w-[210px] cursor-pointer overflow-hidden rounded-2xl border border-white/25 bg-[#121f3d] shadow-[0_24px_60px_rgba(9,16,38,0.58)] transition-[border-color,box-shadow] duration-300 hover:border-[#3b9eff]/90 hover:shadow-[0_0_45px_rgba(59,158,255,0.5)] min-[380px]:w-[260px] sm:w-[330px] lg:w-[370px]"
             >
               <SitePreviewImage
                 url={slot.project.url}
@@ -198,7 +217,7 @@ export const WorksSphere3D = memo(function WorksSphere3D({
                 <span className="truncate font-heading text-xs font-bold text-white">
                   {slot.project.title}
                 </span>
-                <span className="font-mono-tech text-[10px] text-[#38bdf8]">
+                <span className="font-mono-tech text-[10px] text-[#3b9eff]">
                   {domain}
                 </span>
               </div>
@@ -215,33 +234,25 @@ export const WorksSphere3D = memo(function WorksSphere3D({
 
         <Link
           to="/contact"
-          className="pointer-events-auto group inline-flex items-center gap-3.5 rounded-full bg-white py-2.5 pr-6 pl-3 text-left text-[#070b16] shadow-[0_24px_70px_-10px_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.4)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#e0f2fe]"
+          className="pointer-events-auto group inline-flex max-w-[calc(100vw-24px)] items-center gap-2.5 rounded-full bg-white py-2 pr-4 pl-2.5 text-left text-[#070b16] shadow-[0_24px_70px_-10px_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.4)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#dbeafe] min-[380px]:gap-3.5 min-[380px]:py-2.5 min-[380px]:pr-6 min-[380px]:pl-3"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#070b16] ring-2 ring-[#38bdf8]/40">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#070b16] ring-2 ring-[#3b9eff]/40 min-[380px]:h-11 min-[380px]:w-11">
             <img
               src="/myitsoft-logo-icon.png"
               alt="MyITSoft"
-              className="h-7 w-7 object-contain"
+              className="h-6 w-6 object-contain min-[380px]:h-7 min-[380px]:w-7"
             />
           </span>
-          <div>
-            <div className="flex items-center gap-2 font-heading text-sm font-extrabold tracking-tight text-[#070b16] sm:text-base">
-              <span>{copy.ctaTitle}</span>
-              <Video className="h-4 w-4 text-[#2563eb]" aria-hidden="true" />
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 font-heading text-xs font-extrabold tracking-tight text-[#070b16] min-[380px]:gap-2 min-[380px]:text-sm sm:text-base">
+              <span className="truncate">{copy.ctaTitle}</span>
+              <Video className="h-3.5 w-3.5 shrink-0 text-[#2563eb] min-[380px]:h-4 min-[380px]:w-4" aria-hidden="true" />
             </div>
-            <div className="text-[11px] font-medium text-slate-500 sm:text-xs">
+            <div className="truncate text-[10px] font-medium text-slate-500 min-[380px]:text-[11px] sm:text-xs">
               {copy.ctaSub}
             </div>
           </div>
         </Link>
-      </div>
-
-      {/* Bottom Drag / Click Hint */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#070b16]/80 px-4 py-1.5 font-mono-tech text-[10px] font-medium tracking-wider text-white/70 backdrop-blur-md">
-          <Move className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
-          <span>{copy.hint}</span>
-        </div>
       </div>
     </div>
   )

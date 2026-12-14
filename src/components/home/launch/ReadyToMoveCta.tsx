@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Loader2 } from 'lucide-react'
 import { submitLead } from '~/lib/submitLead'
+import { ScrollRise } from '~/components/home/ScrollRise'
 import { useTranslations } from '~/store/ui-store'
 
 const AuditSubscribeForm = memo(function AuditSubscribeForm({
@@ -35,7 +36,7 @@ const AuditSubscribeForm = memo(function AuditSubscribeForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto mt-7 flex w-full max-w-lg items-center gap-1.5 rounded-full border border-white/20 bg-[#0b1224]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),0_0_30px_rgba(37,99,235,0.2)] backdrop-blur-xl transition-colors focus-within:border-sky-300/60 sm:mt-9 sm:gap-2 sm:p-2"
+      className="mx-auto mt-7 flex w-full max-w-lg items-center gap-1.5 rounded-full border border-white/20 bg-[#0b1224]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),0_0_30px_rgba(37,99,235,0.2)] backdrop-blur-xl transition-colors focus-within:border-blue-300/60 sm:mt-9 sm:gap-2 sm:p-2"
     >
       <input
         id="audit-email"
@@ -47,13 +48,13 @@ const AuditSubscribeForm = memo(function AuditSubscribeForm({
         onChange={(e) => setEmail(e.target.value)}
         aria-label={t.launch.readyCta.placeholder}
         placeholder={t.launch.readyCta.placeholder}
-        className="min-w-0 flex-1 bg-transparent px-3.5 py-2 font-mono-tech text-[11px] text-white placeholder:text-white/55 focus:outline-none sm:px-4 sm:text-xs"
+        className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono-tech text-[11px] text-white placeholder:text-white/55 focus:outline-none min-[380px]:px-3.5 sm:px-4 sm:text-xs"
       />
       <button
         type="submit"
         disabled={submitting}
         aria-label={t.launch.readyCta.submitLabel}
-        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#0f172a] shadow-[0_0_20px_rgba(255,255,255,0.35)] transition hover:scale-105 hover:bg-[#00e5ff] disabled:opacity-60 sm:h-11 sm:w-11"
+        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#0f172a] shadow-[0_0_20px_rgba(255,255,255,0.35)] transition hover:scale-105 hover:bg-[#2563eb] hover:text-white disabled:opacity-60 sm:h-11 sm:w-11"
       >
         {submitting ? (
           <Loader2 className="h-4 w-4 animate-spin sm:h-5 sm:w-5" aria-hidden="true" />
@@ -111,7 +112,7 @@ useEffect(() => {
           opacity: boosted ? 0.95 : 0.48,
           transform: boosted ? 'scale(1.06)' : 'scale(0.92)',
           background:
-            'radial-gradient(ellipse closest-side at 50% 55%, rgba(56, 189, 248, 0.42) 0%, rgba(37, 99, 235, 0.28) 38%, rgba(29, 78, 216, 0.12) 68%, transparent 100%)',
+            'radial-gradient(ellipse closest-side at 50% 55%, rgba(59, 158, 255, 0.42) 0%, rgba(37, 99, 235, 0.28) 38%, rgba(29, 78, 216, 0.12) 68%, transparent 100%)',
         }}
       />
 
@@ -120,12 +121,8 @@ useEffect(() => {
         className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#060913] to-transparent"
       />
 
-      <div className="site-container relative z-10 flex flex-col items-center">
-        <div className="mb-4 font-mono-tech text-[10px] tracking-[0.14em] text-[#00e5ff] uppercase sm:mb-5 sm:text-xs sm:tracking-[0.18em]">
-          {t.launch.readyCta.eyebrow}
-        </div>
-
-        <h2 className="font-display flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2.5 text-[clamp(1.45rem,6.2vw,5.4rem)] leading-[1.06] tracking-tight text-white uppercase sm:gap-x-5 sm:gap-y-3">
+      <ScrollRise distance={58} fromScale={0.96} className="site-container relative z-10 flex flex-col items-center">
+        <h2 className="font-display flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[clamp(1.3rem,5.8vw,5.4rem)] leading-[1.06] tracking-tight text-white uppercase min-[380px]:gap-x-2.5 min-[380px]:gap-y-2.5 sm:gap-x-5 sm:gap-y-3">
           <span>{t.launch.readyCta.prefix}</span>
 
           <button
@@ -134,14 +131,14 @@ useEffect(() => {
             aria-checked={boosted}
             aria-label={t.launch.readyCta.switchHint}
             onClick={() => setBoosted((v) => !v)}
-            className="group relative inline-flex h-[0.76em] w-[1.68em] shrink-0 cursor-pointer items-center rounded-full border p-[0.08em] align-middle transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
+            className="group relative inline-flex h-[0.76em] w-[1.68em] shrink-0 cursor-pointer items-center rounded-full border p-[0.08em] align-middle transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b9eff]"
             style={{
               background: boosted
-                ? 'linear-gradient(135deg, #00e5ff 0%, #2563eb 52%, #1d4ed8 100%)'
+                ? 'linear-gradient(135deg, #3b9eff 0%, #2563eb 52%, #1d4ed8 100%)'
                 : 'rgba(15, 23, 42, 0.92)',
-              borderColor: boosted ? 'rgba(125, 211, 252, 0.85)' : 'rgba(148, 163, 184, 0.38)',
+              borderColor: boosted ? 'rgba(96, 165, 250, 0.85)' : 'rgba(148, 163, 184, 0.38)',
               boxShadow: boosted
-                ? '0 0 38px rgba(56, 189, 248, 0.58), inset 0 2px 6px rgba(255, 255, 255, 0.45)'
+                ? '0 0 38px rgba(59, 158, 255, 0.58), inset 0 2px 6px rgba(255, 255, 255, 0.45)'
                 : 'inset 0 2px 10px rgba(0, 0, 0, 0.75)',
             }}
           >
@@ -153,7 +150,7 @@ useEffect(() => {
             />
           </button>
 
-          <span className="bg-gradient-to-b from-white via-sky-100 to-sky-300 bg-clip-text text-transparent">
+          <span className="text-[#3b9eff]">
             {t.launch.readyCta.suffix}
           </span>
         </h2>
@@ -178,7 +175,7 @@ useEffect(() => {
             </p>
           </>
         )}
-      </div>
+      </ScrollRise>
     </div>
   )
 })

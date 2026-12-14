@@ -35,13 +35,8 @@ export const FooterBrandStrip = memo(function FooterBrandStrip({
             className="h-full w-full object-contain"
           />
         </button>
-        <div>
-          <div className="font-display text-xl tracking-tight text-white sm:text-2xl">
-            My<span className="text-[#38bdf8]">IT</span>Soft
-          </div>
-          <div className="mt-0.5 font-mono-tech text-[10px] tracking-[0.2em] text-[#38bdf8]/80 uppercase">
-            TECHNOLOGY · STRATEGY · INNOVATION
-          </div>
+        <div className="font-display text-xl tracking-tight text-white sm:text-2xl">
+          My<span className="text-[#3b9eff]">IT</span>Soft
         </div>
       </div>
 
@@ -49,9 +44,9 @@ export const FooterBrandStrip = memo(function FooterBrandStrip({
         <button
           type="button"
           onClick={() => copy(CONTACT_PHONE)}
-          className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white/90 transition hover:border-[#38bdf8]/45 hover:bg-white/[0.08] cursor-pointer"
+          className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white/90 transition hover:border-[#3b9eff]/45 hover:bg-white/[0.08] cursor-pointer"
         >
-          <Phone className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
+          <Phone className="h-3.5 w-3.5 text-[#3b9eff]" aria-hidden="true" />
           <span className="font-mono-tech tabular-nums">{CONTACT_PHONE_DISPLAY}</span>
           {copied ? (
             <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
@@ -62,7 +57,7 @@ export const FooterBrandStrip = memo(function FooterBrandStrip({
 
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-heading text-xs font-bold tracking-[0.06em] text-[#070b16] uppercase shadow-lg shadow-white/10 transition hover:bg-[#38bdf8] hover:text-[#070b16]"
+          className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-heading text-xs font-bold tracking-[0.06em] text-[#070b16] uppercase shadow-lg shadow-white/10 transition hover:bg-[#2563eb] hover:text-white"
         >
           <span>{ctaButtonLabel}</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

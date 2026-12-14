@@ -10,6 +10,7 @@ import {
   subscribeLayoutChange,
   syncCachedScrollY,
 } from './scroll-math'
+import { setActiveLenis } from './smoothScroll'
 
 interface ScrollChoreographyArgs {
   heroTrackRef: React.RefObject<HTMLDivElement | null>
@@ -69,6 +70,7 @@ export function useHomeScrollChoreography({
       wheelMultiplier: 0.95,
     })
     lenisRef.current = lenis
+    setActiveLenis(lenis)
 
     if (overlayOpenRef.current) {
       lenis.stop()
@@ -126,6 +128,7 @@ export function useHomeScrollChoreography({
       unsubLayout()
       lenis.destroy()
       lenisRef.current = null
+      setActiveLenis(null)
     }
   }, [
     heroTrackRef,

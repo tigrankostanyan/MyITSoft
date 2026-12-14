@@ -74,7 +74,7 @@ export const HeroSection = memo(function HeroSection({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 62% 55% at 18% 28%, rgba(37, 99, 235, 0.22) 0%, rgba(0, 229, 255, 0.06) 45%, transparent 72%)',
+              'radial-gradient(ellipse 62% 55% at 18% 28%, rgba(37, 99, 235, 0.22) 0%, rgba(59, 158, 255, 0.06) 45%, transparent 72%)',
           }}
         />
 
@@ -83,16 +83,9 @@ export const HeroSection = memo(function HeroSection({
 
         <div className="site-container relative z-20 flex flex-1 items-center py-8 lg:py-12">
           <div className="max-w-2xl xl:max-w-3xl">
-            <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[#00e5ff] shadow-[0_0_10px_#00e5ff]" />
-              <span className="truncate font-mono-tech text-[10px] font-bold tracking-[0.16em] text-[#bae6fd] uppercase">
-                {t.hero.pill}
-              </span>
-            </div>
-
-            <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.9rem)] leading-[0.98] tracking-[-0.02em] text-white uppercase">
+            <h1 className="font-display break-words text-[clamp(1.6rem,6vw,4.9rem)] leading-[0.98] tracking-[-0.02em] text-white uppercase">
               <span className="block">{t.hero.titleLine1}</span>
-              <span className="mt-1 block bg-gradient-to-r from-[#bae6fd] via-[#38bdf8] to-[#00e5ff] bg-clip-text pb-[0.06em] text-transparent">
+              <span className="mt-1 block pb-[0.06em] text-[#3b9eff]">
                 {t.hero.titleLine2}
               </span>
             </h1>
@@ -101,13 +94,13 @@ export const HeroSection = memo(function HeroSection({
               {t.hero.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10">
+            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-3.5">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 font-heading text-xs font-bold tracking-[0.1em] text-[#081024] uppercase shadow-[0_18px_48px_-10px_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-[#2563eb] hover:text-white"
+                className="group inline-flex max-w-full items-center gap-2.5 rounded-full bg-white px-5 py-3.5 font-heading text-[11px] font-bold tracking-[0.08em] text-[#081024] uppercase shadow-[0_18px_48px_-10px_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-[#2563eb] hover:text-white min-[380px]:gap-3 min-[380px]:px-7 min-[380px]:py-4 min-[380px]:text-xs min-[380px]:tracking-[0.1em]"
               >
                 <span>{t.hero.ctaPrimary}</span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#081024] text-white transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-[#081024]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#081024] text-white transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-white group-hover:text-[#081024]">
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </Link>
@@ -115,7 +108,7 @@ export const HeroSection = memo(function HeroSection({
               <button
                 type="button"
                 onClick={() => onJumpTo('shop')}
-                className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-[#0b1328]/70 px-6 py-4 font-heading text-xs font-bold tracking-[0.08em] text-white/90 uppercase backdrop-blur-md transition hover:border-[#38bdf8]/60 hover:bg-[#38bdf8]/15 hover:text-white cursor-pointer"
+                className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/18 bg-[#0b1328]/70 px-5 py-3.5 font-heading text-[11px] font-bold tracking-[0.08em] text-white/90 uppercase backdrop-blur-md transition hover:border-[#3b9eff]/60 hover:bg-[#3b9eff]/15 hover:text-white min-[380px]:px-6 min-[380px]:py-4 min-[380px]:text-xs cursor-pointer"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </button>
@@ -123,15 +116,21 @@ export const HeroSection = memo(function HeroSection({
           </div>
         </div>
 
+        {/* Smooth dark scrim behind the bottom bar so bright mosaic tiles never wash out text */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#070b16] via-[#070b16]/82 to-transparent"
+        />
+
         {/* Bottom 3-Column Metric & Quick-Action Strip aligned cleanly to full site-container */}
         <div className="site-container relative z-20 mt-6">
-          <div className="grid grid-cols-1 gap-4 border-t border-white/[0.09] pt-6 sm:grid-cols-3 sm:gap-8">
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#38bdf8]">
+          <div className="grid grid-cols-1 gap-3.5 rounded-2xl border border-white/12 bg-[#070b16]/82 p-3.5 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl sm:grid-cols-3 sm:gap-6 sm:px-6 sm:py-4">
+            <div className="flex min-w-0 items-center gap-3.5 p-1.5 sm:gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[#3b9eff] sm:h-12 sm:w-12">
                 <Users className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div>
-                <div className="font-mono-tech text-[10px] tracking-[0.14em] text-white/50 uppercase">
+              <div className="min-w-0">
+                <div className="truncate font-mono-tech text-[10px] tracking-[0.12em] text-white/60 uppercase sm:tracking-[0.14em]">
                   {stripCopy.statLabel}
                 </div>
                 <div className="font-display text-2xl tracking-tight text-white tabular-nums">
@@ -143,31 +142,31 @@ export const HeroSection = memo(function HeroSection({
             <button
               type="button"
               onClick={() => onJumpTo('shop')}
-              className="group flex items-center gap-4 rounded-2xl p-1.5 text-left transition hover:bg-white/[0.04] cursor-pointer"
+              className="group flex min-w-0 items-center gap-3.5 rounded-xl p-1.5 text-left transition hover:bg-white/[0.06] sm:gap-4 cursor-pointer"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/25 bg-[#38bdf8]/12 text-[#38bdf8] transition group-hover:scale-105">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3b9eff]/30 bg-[#3b9eff]/15 text-[#3b9eff] transition group-hover:scale-105 sm:h-12 sm:w-12">
                 <Layers className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div>
-                <div className="font-heading text-base font-bold text-white transition group-hover:text-[#7dd3fc]">
+              <div className="min-w-0">
+                <div className="truncate font-heading text-sm font-bold text-white transition group-hover:text-[#60a5fa] min-[380px]:text-base">
                   {stripCopy.action1Title}
                 </div>
-                <div className="text-xs text-white/55">{stripCopy.action1Sub}</div>
+                <div className="truncate text-xs text-white/65">{stripCopy.action1Sub}</div>
               </div>
             </button>
 
             <Link
               to="/works"
-              className="group flex items-center gap-4 rounded-2xl p-1.5 text-left transition hover:bg-white/[0.04]"
+              className="group flex min-w-0 items-center gap-3.5 rounded-xl p-1.5 text-left transition hover:bg-white/[0.06] sm:gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#818cf8]/25 bg-[#818cf8]/12 text-[#818cf8] transition group-hover:scale-105">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3b9eff]/30 bg-[#3b9eff]/15 text-[#3b9eff] transition group-hover:scale-105 sm:h-12 sm:w-12">
                 <Briefcase className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div>
-                <div className="font-heading text-base font-bold text-white transition group-hover:text-[#a5b4fc]">
+              <div className="min-w-0">
+                <div className="truncate font-heading text-sm font-bold text-white transition group-hover:text-[#60a5fa] min-[380px]:text-base">
                   {stripCopy.action2Title}
                 </div>
-                <div className="text-xs text-white/55">{stripCopy.action2Sub}</div>
+                <div className="truncate text-xs text-white/65">{stripCopy.action2Sub}</div>
               </div>
             </Link>
           </div>

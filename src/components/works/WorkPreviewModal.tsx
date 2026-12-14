@@ -80,7 +80,7 @@ export const WorkPreviewModal = memo(function WorkPreviewModal({
 
   if (!project || typeof document === 'undefined') return null
 
-  const accent = project.accent ?? '#38bdf8'
+  const accent = project.accent ?? '#3b9eff'
   const displayDesc =
     project.description?.[locale] ??
     project.description?.en ??
@@ -131,7 +131,7 @@ export const WorkPreviewModal = memo(function WorkPreviewModal({
                 className="h-3.5 w-3.5 shrink-0 rounded-[3px] object-contain"
               />
             ) : (
-              <Globe className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5 shrink-0 text-[#3b9eff]" aria-hidden="true" />
             )}
             <span className="truncate font-mono-tech text-[11px]">{domain}</span>
             <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
@@ -211,7 +211,7 @@ export const WorkPreviewModal = memo(function WorkPreviewModal({
               {displayTitle}
             </h3>
             {displayDesc && (
-              <p className="mt-1 line-clamp-2 max-w-2xl text-xs leading-relaxed text-sky-100/72 sm:text-[13px]">
+              <p className="mt-1 line-clamp-2 max-w-2xl text-xs leading-relaxed text-blue-100/72 sm:text-[13px]">
                 {displayDesc}
               </p>
             )}
@@ -221,7 +221,7 @@ export const WorkPreviewModal = memo(function WorkPreviewModal({
             href={normalizedUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-heading text-xs font-bold tracking-[0.08em] text-[#050914] uppercase shadow-[0_14px_40px_-8px_rgba(255,255,255,0.3)] transition hover:bg-[#38bdf8]"
+            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-heading text-xs font-bold tracking-[0.08em] text-[#050914] uppercase shadow-[0_14px_40px_-8px_rgba(255,255,255,0.3)] transition hover:bg-[#2563eb] hover:text-white"
           >
             <span>{visitSiteLabel}</span>
             <ArrowUpRight

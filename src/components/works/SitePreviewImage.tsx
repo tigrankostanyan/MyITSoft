@@ -25,7 +25,7 @@ export const SitePreviewImage = memo(function SitePreviewImage({
   url,
   title,
   customImage,
-  accent = '#38bdf8',
+  accent = '#3b9eff',
   size = 'card',
   loadingLabel,
   className = '',
@@ -118,11 +118,11 @@ export const SitePreviewImage = memo(function SitePreviewImage({
                 className="h-5 w-5 rounded-sm object-contain"
               />
             ) : (
-              <Globe className="h-5 w-5 text-[#38bdf8]" aria-hidden="true" />
+              <Globe className="h-5 w-5 text-[#3b9eff]" aria-hidden="true" />
             )}
-            <span className="pointer-events-none absolute inset-0 animate-ping rounded-2xl border border-[#38bdf8]/30 opacity-50" />
+            <span className="pointer-events-none absolute inset-0 animate-ping rounded-2xl border border-[#3b9eff]/30 opacity-50" />
           </div>
-          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-sky-200/70 uppercase">
+          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-blue-200/70 uppercase">
             {loadingLabel}
           </span>
         </div>
@@ -162,14 +162,14 @@ export const SitePreviewImage = memo(function SitePreviewImage({
                 className="h-7 w-7 rounded object-contain"
               />
             ) : (
-              <Globe className="h-7 w-7 text-[#38bdf8]" aria-hidden="true" />
+              <Globe className="h-7 w-7 text-[#3b9eff]" aria-hidden="true" />
             )}
           </div>
           <div>
             <div className="font-heading text-base font-bold tracking-tight text-white">
               {title}
             </div>
-            <div className="mt-1 font-mono-tech text-[11px] tracking-[0.12em] text-sky-300/75">
+            <div className="mt-1 font-mono-tech text-[11px] tracking-[0.12em] text-blue-300/75">
               {domain}
             </div>
           </div>

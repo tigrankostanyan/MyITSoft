@@ -36,9 +36,9 @@ export const MobileDockSvg = memo(function MobileDockSvg({
           <stop offset="100%" stopColor="#070d1e" stopOpacity="0.22" />
         </linearGradient>
         <linearGradient id="mobileDockStroke" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="rgba(56,189,248,0.22)" />
-          <stop offset="50%" stopColor="rgba(56,189,248,0.8)" />
-          <stop offset="100%" stopColor="rgba(0,229,255,0.48)" />
+          <stop offset="0%" stopColor="rgba(59, 158, 255,0.22)" />
+          <stop offset="50%" stopColor="rgba(59, 158, 255,0.8)" />
+          <stop offset="100%" stopColor="rgba(59, 158, 255,0.48)" />
         </linearGradient>
       </defs>
       <path ref={fillPathRef} d={initialFill} fill="url(#mobileDockFill)" />

@@ -1,6 +1,7 @@
 import { memo, useCallback, useRef, useState } from 'react'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Briefcase, Home, Layers, Mail } from 'lucide-react'
+import { smoothScrollTo, smoothScrollToId } from '~/lib/smoothScroll'
 import { useTranslations } from '~/store/ui-store'
 import { MobileDockSvg } from './mobile-nav/MobileDockSvg'
 import {
@@ -97,9 +98,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({
       }
       const el = document.getElementById(sectionId)
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
+        smoothScrollTo(el, { durationMs: 1400 })
       } else if (sectionId === 'hero') {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0, { durationMs: 1300 })
       }
     },
     [onJumpTo],
@@ -111,7 +112,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({
 
     if (id === 'works') {
       if (isWorksPage) {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0, { durationMs: 1200 })
       } else {
         void navigate({ to: '/works' })
       }
@@ -120,7 +121,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({
 
     if (id === 'contact') {
       if (isContactPage) {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0, { durationMs: 1200 })
       } else {
         void navigate({ to: '/contact' })
       }
@@ -133,7 +134,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({
       void navigate({ to: '/' }).then(() => {
         if (targetSection !== 'hero') {
           window.setTimeout(() => {
-            document.getElementById(targetSection)?.scrollIntoView({ behavior: 'smooth' })
+            smoothScrollToId(targetSection, { durationMs: 1400 })
           }, 260)
         }
       })
@@ -178,9 +179,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({
           ref={orbRef}
           aria-hidden="true"
           style={{ transform: initialMetrics.current.orbTransform }}
-          className="pointer-events-none absolute -top-[4px] left-0 z-10 flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(37,99,235,0.52),0_0_14px_rgba(56,189,248,0.34)] ring-[2px] ring-[#38bdf8]/45 will-change-transform"
+          className="pointer-events-none absolute -top-[4px] left-0 z-10 flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(37,99,235,0.52),0_0_14px_rgba(59,158,255,0.34)] ring-[2px] ring-[#3b9eff]/45 will-change-transform"
         >
-          <span className="pointer-events-none absolute inset-[2.5px] rounded-full bg-gradient-to-b from-white via-[#f5faff] to-[#e0f2fe]" />
+          <span className="pointer-events-none absolute inset-[2.5px] rounded-full bg-gradient-to-b from-white via-[#f5faff] to-[#dbeafe]" />
         </div>
 
         <div
@@ -204,7 +205,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({
                   className={`mb-1 flex h-8 w-8 items-center justify-center transition-[transform,color] duration-300 ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
                     isActive
                       ? '-translate-y-[19px] scale-[1.08] text-[#1d4ed8]'
-                      : 'translate-y-0 scale-100 text-sky-100/70'
+                      : 'translate-y-0 scale-100 text-blue-100/70'
                   }`}
                 >
                   <Icon
@@ -214,10 +215,10 @@ export const MobileBottomNav = memo(function MobileBottomNav({
                   />
                 </span>
                 <span
-                  className={`text-[10.5px] leading-[14px] tracking-tight whitespace-nowrap transition-opacity duration-200 ${
+                  className={`max-w-full truncate px-0.5 text-[9.5px] leading-[14px] tracking-tight min-[360px]:text-[10.5px] transition-opacity duration-200 ${
                     isActive
                       ? 'font-bold text-white opacity-100'
-                      : 'font-medium text-sky-100/75 opacity-80'
+                      : 'font-medium text-blue-100/75 opacity-80'
                   }`}
                 >
                   {itemLabel}

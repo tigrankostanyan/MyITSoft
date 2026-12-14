@@ -13,7 +13,7 @@ const INITIAL_FORM = {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder:text-white/45 outline-none transition focus:border-[#38bdf8]/70 focus:bg-white/[0.07] focus:ring-2 focus:ring-[#38bdf8]/20'
+  'w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder:text-white/45 outline-none transition focus:border-[#3b9eff]/70 focus:bg-white/[0.07] focus:ring-2 focus:ring-[#3b9eff]/20'
 
 /** Interactive inquiry form panel inside the contact card. */
 export const ContactFormPanel = memo(function ContactFormPanel() {
@@ -59,8 +59,8 @@ export const ContactFormPanel = memo(function ContactFormPanel() {
   }
 
   return (
-    <div className="bg-[#0d1426]/85 p-5 min-[380px]:p-7 sm:p-9 md:col-span-7 lg:p-11">
-      <div className="font-mono-tech text-[10px] font-bold tracking-[0.18em] text-[#00e5ff] uppercase">
+    <div className="bg-[#0d1426]/85 p-4 min-[380px]:p-7 sm:p-9 md:col-span-7 lg:p-11">
+      <div className="font-mono-tech text-[10px] font-bold tracking-[0.18em] text-[#3b9eff] uppercase">
         {t.contactPage.formEyebrow}
       </div>
       <h2 className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-white">
@@ -77,7 +77,7 @@ export const ContactFormPanel = memo(function ContactFormPanel() {
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#070b16] transition hover:bg-[#38bdf8] cursor-pointer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#070b16] transition hover:bg-[#2563eb] hover:text-white cursor-pointer"
           >
             {t.contactPage.sendAnother}
           </button>
@@ -189,7 +189,7 @@ export const ContactFormPanel = memo(function ContactFormPanel() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E47AD] to-[#2563eb] px-6 py-3.5 font-heading text-sm font-bold text-white shadow-lg shadow-[#2563eb]/35 transition hover:from-[#2563eb] hover:to-[#38bdf8] hover:text-[#070b16] disabled:opacity-60 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1E47AD] to-[#2563eb] px-6 py-3.5 font-heading text-sm font-bold text-white shadow-lg shadow-[#2563eb]/35 transition hover:from-[#2563eb] hover:to-[#3b9eff] hover:text-white disabled:opacity-60 cursor-pointer"
           >
             <span>{t.contactPage.submitButton}</span>
             {submitting ? (

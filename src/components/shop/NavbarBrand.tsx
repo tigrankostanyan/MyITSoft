@@ -18,12 +18,8 @@ export const NavbarBrand = memo(function NavbarBrand({ compact = false }: Navbar
       </div>
       {!compact && (
         <div className="text-left leading-none">
-          <div className="font-display text-xs tracking-tight text-white sm:text-sm">
+          <div className="font-display text-sm tracking-tight text-white sm:text-base">
             MyITSoft
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 font-mono-tech text-[9px] tracking-[0.18em] text-white/75">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_8px_#00e5ff]" />
-            <span>Discover the IT world</span>
           </div>
         </div>
       )}

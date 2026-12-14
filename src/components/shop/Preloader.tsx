@@ -28,8 +28,8 @@ export function Preloader() {
         className="preloader-bg pointer-events-none absolute inset-0"
         style={{
           backgroundImage: [
-            'radial-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px)',
-            'radial-gradient(ellipse 390px 190px at 50% 50%, rgba(0, 229, 255, 0.11) 0%, rgba(30, 71, 173, 0.1) 42%, transparent 72%)',
+            'radial-gradient(rgba(96, 165, 250, 0.04) 1px, transparent 1px)',
+            'radial-gradient(ellipse 390px 190px at 50% 50%, rgba(59,158,255, 0.11) 0%, rgba(30, 71, 173, 0.1) 42%, transparent 72%)',
             'radial-gradient(ellipse 68% 54% at 50% 48%, rgba(23, 56, 138, 0.28) 0%, rgba(11, 20, 44, 0.55) 48%, #04070f 100%)',
           ].join(', '),
           backgroundSize: '30px 30px, 100% 100%, 100% 100%',
@@ -50,11 +50,11 @@ export function Preloader() {
           />
         </div>
 
-        <div className="preloader-sub mb-3 font-mono-tech text-[9px] font-bold tracking-[0.14em] text-[#7dd3fc]/85 uppercase min-[360px]:text-[10px] min-[360px]:tracking-[0.18em] sm:mb-5 sm:text-xs sm:tracking-[0.2em]">
+        <div className="preloader-sub mb-3 font-mono-tech text-[9px] font-bold tracking-[0.14em] text-[#60a5fa]/85 uppercase min-[360px]:text-[10px] min-[360px]:tracking-[0.18em] sm:mb-5 sm:text-xs sm:tracking-[0.2em]">
           {t.preloader.subtitle}
         </div>
 
-        <div className="font-display -my-[0.12em] flex items-baseline justify-center text-[clamp(2.35rem,13.5vw,11.8rem)] leading-[1.2] tracking-[-0.025em] md:drop-shadow-[0_0_24px_rgba(0,229,255,0.28)]">
+        <div className="font-display -my-[0.12em] flex items-baseline justify-center text-[clamp(2.35rem,13.5vw,11.8rem)] leading-[1.2] tracking-[-0.025em] md:drop-shadow-[0_0_24px_rgba(59,158,255,0.28)]">
           <span className="sr-only">MyITSoft</span>
           {BRAND_LETTERS.map((ch, idx) => {
             const delayMs = 300 + idx * 320
@@ -69,7 +69,7 @@ export function Preloader() {
                   className="block select-none"
                   style={{
                     color: 'transparent',
-                    WebkitTextStroke: '1.5px rgba(125, 211, 252, 0.16)',
+                    WebkitTextStroke: '1.5px rgba(96, 165, 250, 0.16)',
                   }}
                 >
                   {ch}
@@ -80,7 +80,7 @@ export function Preloader() {
                   style={{
                     animationDelay: `${delayMs}ms`,
                     background:
-                      'linear-gradient(180deg, #ffffff 0%, #e0f2fe 56%, #38bdf8 100%)',
+                      'linear-gradient(180deg, #ffffff 0%, #dbeafe 56%, #3b9eff 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                   }}
@@ -93,7 +93,7 @@ export function Preloader() {
         </div>
 
         <div className="preloader-bar-track mt-7 h-[2px] w-[min(280px,62%)] overflow-hidden rounded-full bg-white/10 sm:mt-9">
-          <div className="preloader-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-[#1E47AD] via-[#38bdf8] to-[#00e5ff]" />
+          <div className="preloader-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-[#1E47AD] via-[#3b9eff] to-[#3b9eff]" />
         </div>
       </div>
     </div>

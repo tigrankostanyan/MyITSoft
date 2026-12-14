@@ -38,7 +38,7 @@ export const FaqRow = memo(function FaqRow({
           <span
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-display text-sm tabular-nums transition-all duration-300 min-[380px]:h-11 min-[380px]:w-11 min-[380px]:text-base sm:h-12 sm:w-12 sm:text-lg lg:h-[54px] lg:w-[54px] lg:text-xl xl:h-[58px] xl:w-[58px] xl:text-[22px]"
             style={{
-              borderColor: isOpen ? item.accent : 'rgba(186, 230, 253, 0.3)',
+              borderColor: isOpen ? item.accent : 'rgba(147, 197, 253, 0.3)',
               backgroundColor: isOpen ? 'rgba(15, 25, 52, 0.96)' : 'rgba(8, 13, 28, 0.94)',
               color: isOpen ? '#ffffff' : 'rgba(224, 242, 254, 0.92)',
               boxShadow: isOpen
@@ -51,7 +51,7 @@ export const FaqRow = memo(function FaqRow({
 
           <h3
             className={`font-heading text-[13.5px] font-bold leading-snug tracking-tight transition-colors duration-200 min-[380px]:text-[15px] sm:text-lg lg:text-[20px] xl:text-[22px] ${
-              isOpen ? 'text-white' : 'text-white/92 group-hover:text-sky-200'
+              isOpen ? 'text-white' : 'text-white/92 group-hover:text-blue-200'
             }`}
           >
             {item.q}
@@ -61,7 +61,7 @@ export const FaqRow = memo(function FaqRow({
         <ChevronDown
           aria-hidden="true"
           className={`h-4 w-4 shrink-0 transition-all duration-300 min-[380px]:h-5 min-[380px]:w-5 sm:h-5 sm:w-5 lg:h-6 lg:w-6 ${
-            isOpen ? 'rotate-180 text-[#00e5ff]' : 'text-white/60 group-hover:text-white/95'
+            isOpen ? 'rotate-180 text-[#3b9eff]' : 'text-white/60 group-hover:text-white/95'
           }`}
         />
       </button>
@@ -72,7 +72,7 @@ export const FaqRow = memo(function FaqRow({
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pb-3.5 pl-[48px] pr-2 text-xs leading-relaxed text-sky-100/80 min-[380px]:pl-[60px] min-[380px]:text-sm sm:pb-5 sm:pl-[72px] sm:pr-10 sm:text-[15px] lg:pl-[82px] lg:text-[16px] lg:leading-relaxed xl:pl-[86px]">
+          <p className="pb-3.5 pl-[48px] pr-2 text-xs leading-relaxed text-blue-100/80 min-[380px]:pl-[60px] min-[380px]:text-sm sm:pb-5 sm:pl-[72px] sm:pr-10 sm:text-[15px] lg:pl-[82px] lg:text-[16px] lg:leading-relaxed xl:pl-[86px]">
             {item.a}
           </p>
         </div>
@@ -87,8 +87,8 @@ export const FaqRow = memo(function FaqRow({
             className="h-px w-full origin-left"
             style={{
               background: isOpen
-                ? `linear-gradient(90deg, ${item.accent}95, rgba(56,189,248,0.24), transparent)`
-                : 'linear-gradient(90deg, rgba(186,230,253,0.34), rgba(148,163,184,0.16), transparent)',
+                ? `linear-gradient(90deg, ${item.accent}95, rgba(59, 158, 255,0.24), transparent)`
+                : 'linear-gradient(90deg, rgba(147, 197, 253,0.34), rgba(148,163,184,0.16), transparent)',
             }}
           />
         </div>

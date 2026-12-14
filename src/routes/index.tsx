@@ -1,6 +1,7 @@
 import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useUIStore } from '~/store/ui-store'
+import { smoothScrollTo } from '~/lib/smoothScroll'
 import { useHomeScrollChoreography } from '~/lib/useHomeScrollChoreography'
 import { Preloader } from '~/components/shop/Preloader'
 import { Navbar } from '~/components/shop/Navbar'
@@ -65,9 +66,12 @@ function Home() {
     (id: string) => {
       const scrollToTarget = (el: HTMLElement) => {
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, { duration: 1.0 })
+          lenisRef.current.scrollTo(el, {
+            duration: 1.45,
+            easing: (t) => 1 - Math.pow(1 - t, 4),
+          })
         } else {
-          el.scrollIntoView({ behavior: 'smooth' })
+          smoothScrollTo(el, { durationMs: 1450 })
         }
       }
 

@@ -47,14 +47,14 @@ export const LaunchSequenceSection = memo(function LaunchSequenceSection() {
               className="absolute -top-24 left-0 h-[420px] w-[min(620px,100%)] rounded-full blur-[150px]"
               style={{
                 background:
-                  'radial-gradient(ellipse closest-side at center, rgba(37, 99, 235, 0.18) 0%, rgba(0, 229, 255, 0.06) 52%, transparent 100%)',
+                  'radial-gradient(ellipse closest-side at center, rgba(37, 99, 235, 0.18) 0%, rgba(59, 158, 255, 0.06) 52%, transparent 100%)',
               }}
             />
             <div
               className="absolute right-0 bottom-[4%] h-[460px] w-[min(620px,100%)] rounded-full blur-[140px]"
               style={{
                 background:
-                  'radial-gradient(ellipse closest-side at center, rgba(29, 78, 216, 0.22) 0%, rgba(56, 189, 248, 0.08) 54%, transparent 100%)',
+                  'radial-gradient(ellipse closest-side at center, rgba(29, 78, 216, 0.22) 0%, rgba(59, 158, 255, 0.08) 54%, transparent 100%)',
               }}
             />
           </div>

@@ -352,7 +352,7 @@ export const hy: SiteTranslations = {
     ],
     address: 'Հայաստան, Երևան, Մովսես Խորենացի փող. 15',
     addressShort: 'Մովսես Խորենացի փող. 15',
-    workingHours: 'Երկ – Շաբ · 10:00 – 19:00',
+    workingHours: '24/7',
     mapTitle: 'MyITSoft գրասենյակի քարտեզ',
     copyrightSuffix: '© 2026 · Բիզնեսի զարգացում և տեխնոլոգիական լուծումներ',
   },

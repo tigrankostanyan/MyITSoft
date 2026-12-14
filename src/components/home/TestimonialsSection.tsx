@@ -5,11 +5,11 @@ import {
   Car,
   Layers,
   ShoppingBag,
-  Sparkles,
   Star,
   Workflow,
 } from 'lucide-react'
 import type { Locale } from '~/i18n/types'
+import { ScrollRise } from './ScrollRise'
 import { useTranslations } from '~/store/ui-store'
 
 interface TestimonialItem {
@@ -28,8 +28,8 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'mg-drive',
     company: 'MG-Drive',
-    accent: '#38bdf8',
-    glowRgb: '56, 189, 248',
+    accent: '#3b9eff',
+    glowRgb: '59, 158, 255',
     icon: Car,
     initials: 'ՄԳ',
     author: {
@@ -51,8 +51,8 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'savaa',
     company: 'SAVAA',
-    accent: '#818cf8',
-    glowRgb: '129, 140, 248',
+    accent: '#60a5fa',
+    glowRgb: '37, 99, 235',
     icon: Layers,
     initials: 'ՍԱ',
     author: {
@@ -74,8 +74,8 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'osteos',
     company: 'Osteos',
-    accent: '#2dd4bf',
-    glowRgb: '45, 212, 191',
+    accent: '#3b9eff',
+    glowRgb: '59, 158, 255',
     icon: Activity,
     initials: 'ԱՀ',
     author: {
@@ -97,8 +97,8 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'plusminus',
     company: 'Plus-Minus',
-    accent: '#00e5ff',
-    glowRgb: '0, 229, 255',
+    accent: '#2563eb',
+    glowRgb: '37, 99, 235',
     icon: ShoppingBag,
     initials: 'ԳՄ',
     author: {
@@ -200,34 +200,35 @@ export const TestimonialsSection = memo(function TestimonialsSection() {
     >
       <div className="site-container relative z-10">
         {/* Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-300/25 bg-sky-400/10 px-4 py-1 font-mono-tech text-[10px] font-bold tracking-[0.18em] text-[#00e5ff] uppercase backdrop-blur-md sm:text-xs">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{copy.eyebrow}</span>
-          </span>
+        <ScrollRise distance={50} fromScale={0.97}>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display break-words text-[clamp(1.5rem,5vw,3.5rem)] leading-[1.04] tracking-tight text-white uppercase">
+              {copy.title}{' '}
+              <span className="text-[#3b9eff]">
+                {copy.titleHighlight}
+              </span>
+            </h2>
 
-          <h2 className="font-display text-[clamp(1.85rem,4.4vw,3.5rem)] leading-[1.04] tracking-tight text-white uppercase">
-            {copy.title}{' '}
-            <span className="bg-gradient-to-r from-sky-200 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
-              {copy.titleHighlight}
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-xl text-sm text-white/60 sm:text-base">
-            {copy.subtitle}
-          </p>
-        </div>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-white/60 sm:text-base">
+              {copy.subtitle}
+            </p>
+          </div>
+        </ScrollRise>
 
         {/* 3-Column Dark Masonry Wall with Soft Bottom Vignette */}
         <div className="relative mt-12">
           <div className="columns-1 gap-5 space-y-5 md:columns-2 lg:columns-3">
-            {TESTIMONIALS.map((item) => {
+            {TESTIMONIALS.map((item, idx) => {
               const Icon = item.icon
               return (
-                <article
+                <ScrollRise
                   key={item.id}
-                  className="group relative break-inside-avoid overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0a0f1f]/90 p-6 transition-all duration-300 hover:border-white/20"
+                  className="break-inside-avoid"
+                  distance={64}
+                  fromScale={0.95}
+                  staggerIndex={idx % 3}
                 >
+                  <article className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0a0f1f]/90 p-4 transition-all duration-300 hover:border-white/20 min-[380px]:p-6">
                   {/* Signature subtle bottom-right corner ambient glow */}
                   <div
                     aria-hidden="true"
@@ -238,21 +239,21 @@ export const TestimonialsSection = memo(function TestimonialsSection() {
                   />
 
                   {/* Top Brand Icon + Company Name + 5 Orange Stars */}
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
+                  <div className="relative z-10 flex items-center justify-between gap-2 min-[380px]:gap-3">
+                    <div className="flex min-w-0 items-center gap-2 min-[380px]:gap-2.5">
                       <span
-                        className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]"
                         style={{ color: item.accent }}
                       >
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
-                      <span className="font-heading text-sm font-bold tracking-tight text-white/95">
+                      <span className="truncate font-heading text-xs font-bold tracking-tight text-white/95 min-[380px]:text-sm">
                         {item.company}
                       </span>
                     </div>
 
                     <div
-                      className="flex items-center gap-0.5"
+                      className="flex shrink-0 items-center gap-0.5"
                       aria-label="5 out of 5 stars"
                     >
                       {[0, 1, 2, 3, 4].map((starIdx) => (
@@ -289,7 +290,8 @@ export const TestimonialsSection = memo(function TestimonialsSection() {
                       </div>
                     </div>
                   </div>
-                </article>
+                  </article>
+                </ScrollRise>
               )
             })}
           </div>

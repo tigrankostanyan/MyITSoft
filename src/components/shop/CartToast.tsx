@@ -17,7 +17,7 @@ export function CartToastContainer() {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="animate-toast-enter pointer-events-auto relative overflow-hidden rounded-2xl border border-[#38bdf8]/40 bg-[#0a1020]/95 p-3.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
+          className="animate-toast-enter pointer-events-auto relative overflow-hidden rounded-2xl border border-[#3b9eff]/40 bg-[#0a1020]/95 p-3.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
         >
           <div className="flex items-center gap-3.5">
             <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#101c3a]">
@@ -28,7 +28,7 @@ export function CartToastContainer() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-[#38bdf8]">
+                <div className="flex h-full w-full items-center justify-center text-[#3b9eff]">
                   <ShoppingBag className="h-5 w-5" aria-hidden="true" />
                 </div>
               )}
@@ -71,7 +71,7 @@ export function CartToastContainer() {
             </div>
           </div>
 
-          <div className="animate-toast-progress absolute right-0 bottom-0 left-0 h-[3px] origin-left bg-gradient-to-r from-[#2563eb] via-[#38bdf8] to-[#00e5ff]" />
+          <div className="animate-toast-progress absolute right-0 bottom-0 left-0 h-[3px] origin-left bg-gradient-to-r from-[#2563eb] via-[#3b9eff] to-[#3b9eff]" />
         </div>
       ))}
     </div>

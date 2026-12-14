@@ -51,11 +51,11 @@ export const FaqVoiceWave = memo(function FaqVoiceWave({ active }: FaqVoiceWaveP
 
       // Glowing center horizon line
       const lineGrad = ctx.createLinearGradient(0, midY, width, midY)
-      lineGrad.addColorStop(0, 'rgba(56, 189, 248, 0)')
-      lineGrad.addColorStop(0.2, `rgba(56, 189, 248, ${0.28 + energy * 0.4})`)
+      lineGrad.addColorStop(0, 'rgba(59, 158, 255, 0)')
+      lineGrad.addColorStop(0.2, `rgba(59, 158, 255, ${0.28 + energy * 0.4})`)
       lineGrad.addColorStop(0.5, `rgba(224, 242, 254, ${0.45 + energy * 0.55})`)
-      lineGrad.addColorStop(0.8, `rgba(56, 189, 248, ${0.28 + energy * 0.4})`)
-      lineGrad.addColorStop(1, 'rgba(56, 189, 248, 0)')
+      lineGrad.addColorStop(0.8, `rgba(59, 158, 255, ${0.28 + energy * 0.4})`)
+      lineGrad.addColorStop(1, 'rgba(59, 158, 255, 0)')
 
       ctx.fillStyle = lineGrad
       ctx.fillRect(0, midY - 0.75, width, 1.5)
@@ -91,8 +91,8 @@ export const FaqVoiceWave = memo(function FaqVoiceWave({ active }: FaqVoiceWaveP
 
         // Upper bright cyan/ice-white bar
         const topGrad = ctx.createLinearGradient(x, midY, x, midY - amp)
-        topGrad.addColorStop(0, 'rgba(0, 229, 255, 0.95)')
-        topGrad.addColorStop(0.65, 'rgba(125, 211, 252, 0.9)')
+        topGrad.addColorStop(0, 'rgba(59, 158, 255, 0.95)')
+        topGrad.addColorStop(0.65, 'rgba(96, 165, 250, 0.9)')
         topGrad.addColorStop(1, 'rgba(240, 249, 255, 0.98)')
 
         ctx.fillStyle = topGrad
@@ -100,8 +100,8 @@ export const FaqVoiceWave = memo(function FaqVoiceWave({ active }: FaqVoiceWaveP
 
         // Mirrored lower reflection bar
         const botGrad = ctx.createLinearGradient(x, midY, x, midY + amp)
-        botGrad.addColorStop(0, 'rgba(0, 229, 255, 0.78)')
-        botGrad.addColorStop(0.65, 'rgba(56, 189, 248, 0.42)')
+        botGrad.addColorStop(0, 'rgba(59, 158, 255, 0.78)')
+        botGrad.addColorStop(0.65, 'rgba(59, 158, 255, 0.42)')
         botGrad.addColorStop(1, 'rgba(37, 99, 235, 0.06)')
 
         ctx.fillStyle = botGrad

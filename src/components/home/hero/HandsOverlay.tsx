@@ -25,7 +25,7 @@ export function HandsOverlay({
         style={{
           transform: 'translate3d(-50%, -50%, 0)',
           background:
-            'radial-gradient(circle, rgba(125,211,252,0.85) 0%, rgba(56,189,248,0.35) 38%, transparent 72%)',
+            'radial-gradient(circle, rgba(96, 165, 250,0.85) 0%, rgba(59, 158, 255,0.35) 38%, transparent 72%)',
         }}
       />
 

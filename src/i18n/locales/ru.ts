@@ -352,7 +352,7 @@ export const ru: SiteTranslations = {
     ],
     address: 'Армения, Ереван, ул. Мовсеса Хоренаци, 15',
     addressShort: 'ул. Мовсеса Хоренаци, 15',
-    workingHours: 'Пн – Сб · 10:00 – 19:00',
+    workingHours: '24/7',
     mapTitle: 'Карта офиса MyITSoft',
     copyrightSuffix: '© 2026 · Развитие бизнеса и технологические решения',
   },

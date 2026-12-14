@@ -22,8 +22,8 @@ export const LAUNCH_STEPS: LaunchStep[] = [
     title: 'Խորհրդատվություն և վերլուծություն',
     description:
       'Ծանոթանում ենք ձեր բիզնեսին, նպատակներին և գործող գործընթացներին։ Բացահայտում ենք հնարավորությունները և ներկայացնում առաջարկվող լուծումը՝ հստակ փուլերով, ժամկետներով և ծավալով։',
-    badgeGradient: 'linear-gradient(145deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%)',
-    badgeBorder: 'rgba(125, 211, 252, 0.55)',
+    badgeGradient: 'linear-gradient(145deg, #3b9eff 0%, #2563eb 55%, #1d4ed8 100%)',
+    badgeBorder: 'rgba(96, 165, 250, 0.55)',
     badgeGlow: '0 8px 26px rgba(37, 99, 235, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
   },
   {
@@ -31,8 +31,8 @@ export const LAUNCH_STEPS: LaunchStep[] = [
     title: 'Նախագծում և փորձարկում',
     description:
       'Նախագծում ենք համակարգի ճարտարապետությունն ու ինտերֆեյսը։ Յուրաքանչյուր փուլի արդյունքը ներկայացնում ենք ձեզ, ստանում ենք ձեր հաստատումը և փորձարկում ենք լուծումը նախքան գործարկումը։',
-    badgeGradient: 'linear-gradient(145deg, #38bdf8 0%, #2563eb 55%, #1e40af 100%)',
-    badgeBorder: 'rgba(125, 211, 252, 0.5)',
+    badgeGradient: 'linear-gradient(145deg, #3b9eff 0%, #2563eb 55%, #1e40af 100%)',
+    badgeBorder: 'rgba(96, 165, 250, 0.5)',
     badgeGlow: '0 8px 26px rgba(37, 99, 235, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4)',
   },
   {
@@ -40,9 +40,9 @@ export const LAUNCH_STEPS: LaunchStep[] = [
     title: 'Գործարկում և զարգացում',
     description:
       'Գործարկում ենք համակարգը և անհրաժեշտ ինտեգրացիաները։ Գործարկումից հետո ապահովում ենք տեխնիկական աջակցություն և հետագա զարգացում՝ ձեր բիզնեսի պահանջներին համապատասխան, համաձայնեցված պայմաններով։',
-    badgeGradient: 'linear-gradient(145deg, #22d3ee 0%, #0284c7 55%, #1e40af 100%)',
+    badgeGradient: 'linear-gradient(145deg, #3b9eff 0%, #0284c7 55%, #1e40af 100%)',
     badgeBorder: 'rgba(103, 232, 249, 0.55)',
-    badgeGlow: '0 8px 26px rgba(0, 229, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
+    badgeGlow: '0 8px 26px rgba(59, 158, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
   },
 ]
 

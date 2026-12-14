@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef } from 'react'
-import { Sparkles } from 'lucide-react'
+import { ScrollRise } from './ScrollRise'
 import { useTranslations } from '~/store/ui-store'
 
 interface PartnerPuckSpec {
@@ -605,23 +605,20 @@ export const WhoWeWorkWithSection = memo(function WhoWeWorkWithSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 62% 52% at 50% 28%, rgba(37, 99, 235, 0.16) 0%, rgba(0, 229, 255, 0.05) 45%, transparent 72%)',
+            'radial-gradient(ellipse 62% 52% at 50% 28%, rgba(37, 99, 235, 0.16) 0%, rgba(59, 158, 255, 0.06) 45%, transparent 72%)',
         }}
       />
 
       <div className="relative h-[540px] w-full sm:h-[600px] lg:h-[640px]">
         <div className="pointer-events-none absolute inset-x-0 top-10 z-20 flex flex-col items-center px-4 text-center sm:top-14">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-300/25 bg-sky-400/10 px-3.5 py-1 font-mono-tech text-[10px] font-bold tracking-[0.18em] text-[#00e5ff] uppercase backdrop-blur-md">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
-            <span>{copy.eyebrow}</span>
-          </span>
-
-          <h2 className="font-display text-[clamp(2.2rem,5.4vw,4.6rem)] leading-[0.98] tracking-tight text-white">
-            <span className="block">{copy.line1}</span>
-            <span className="block bg-gradient-to-r from-sky-200 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
-              {copy.line2}
-            </span>
-          </h2>
+          <ScrollRise distance={46} fromScale={0.97}>
+            <h2 className="font-display break-words text-[clamp(1.65rem,5.8vw,4.6rem)] leading-[0.98] tracking-tight text-white">
+              <span className="block">{copy.line1}</span>
+              <span className="block text-[#3b9eff]">
+                {copy.line2}
+              </span>
+            </h2>
+          </ScrollRise>
         </div>
 
         <div ref={mountRef} className="absolute inset-0 z-10 h-full w-full" />

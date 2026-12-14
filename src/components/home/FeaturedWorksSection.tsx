@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { SitePreviewImage } from '~/components/works/SitePreviewImage'
 import { WORK_PROJECTS } from '~/data/works'
 import { useTranslations } from '~/store/ui-store'
@@ -59,7 +59,7 @@ export const FeaturedWorksSection = memo(function FeaturedWorksSection({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 60% 45% at 80% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 70%)',
+            'radial-gradient(ellipse 60% 45% at 80% 10%, rgba(59, 158, 255, 0.12) 0%, transparent 70%)',
         }}
       />
 
@@ -67,13 +67,9 @@ export const FeaturedWorksSection = memo(function FeaturedWorksSection({
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#38bdf8] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#00e5ff]" aria-hidden="true" />
-              <span>{copy.eyebrow}</span>
-            </div>
             <h2 className="font-display text-[clamp(1.85rem,4.5vw,3.8rem)] leading-[1.03] tracking-tight text-white uppercase">
               {copy.title}{' '}
-              <span className="bg-gradient-to-r from-[#bae6fd] via-[#38bdf8] to-[#00e5ff] bg-clip-text text-transparent">
+              <span className="text-[#3b9eff]">
                 {copy.titleHighlight}
               </span>
             </h2>
@@ -84,7 +80,7 @@ export const FeaturedWorksSection = memo(function FeaturedWorksSection({
 
           <Link
             to="/works"
-            className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full border border-white/18 bg-white/[0.06] px-6 py-3.5 font-heading text-xs font-bold tracking-[0.08em] text-white uppercase transition hover:border-[#38bdf8] hover:bg-[#38bdf8] hover:text-[#070b16]"
+            className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full border border-white/18 bg-white/[0.06] px-6 py-3.5 font-heading text-xs font-bold tracking-[0.08em] text-white uppercase transition hover:border-[#2563eb] hover:bg-[#2563eb] hover:text-white"
           >
             <span>{copy.allWorks}</span>
             <ArrowUpRight
@@ -104,7 +100,7 @@ export const FeaturedWorksSection = memo(function FeaturedWorksSection({
             return (
               <article
                 key={project.id}
-                className="group relative flex flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#0b1122]/85 transition-all duration-300 hover:-translate-y-1 hover:border-[#38bdf8]/40 hover:shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)]"
+                className="group relative flex flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#0b1122]/85 transition-all duration-300 hover:-translate-y-1 hover:border-[#3b9eff]/40 hover:shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)]"
               >
                 {/* Media: Live desktop screenshot */}
                 <a
@@ -129,11 +125,11 @@ export const FeaturedWorksSection = memo(function FeaturedWorksSection({
                   />
 
                   <div className="absolute top-4 right-4 left-4 z-20 flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-white/15 bg-[#060a16]/80 px-3 py-1 font-mono-tech text-[10px] font-bold tracking-wider text-sky-200 uppercase backdrop-blur-md">
+                    <span className="rounded-full border border-white/15 bg-[#060a16]/80 px-3 py-1 font-mono-tech text-[10px] font-bold tracking-wider text-blue-200 uppercase backdrop-blur-md">
                       {t.worksPage.filters[project.category]}
                     </span>
                     {metric && (
-                      <span className="rounded-full border border-[#38bdf8]/40 bg-[#07152e]/85 px-3 py-1 font-mono-tech text-[10px] font-bold tracking-wider text-[#00e5ff] backdrop-blur-md">
+                      <span className="rounded-full border border-[#3b9eff]/40 bg-[#07152e]/85 px-3 py-1 font-mono-tech text-[10px] font-bold tracking-wider text-[#3b9eff] backdrop-blur-md">
                         {metric}
                       </span>
                     )}
@@ -173,7 +169,7 @@ export const FeaturedWorksSection = memo(function FeaturedWorksSection({
 
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-1.5 font-heading text-xs font-bold tracking-wide text-[#38bdf8] transition hover:text-white"
+                      className="inline-flex items-center gap-1.5 font-heading text-xs font-bold tracking-wide text-[#3b9eff] transition hover:text-white"
                     >
                       <span>{copy.discuss}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

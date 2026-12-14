@@ -352,7 +352,7 @@ export const en: SiteTranslations = {
     ],
     address: '15 Movses Khorenatsi St, Yerevan, Armenia',
     addressShort: '15 Movses Khorenatsi St',
-    workingHours: 'Mon – Sat · 10:00 – 19:00',
+    workingHours: '24/7',
     mapTitle: 'MyITSoft office map',
     copyrightSuffix: '© 2026 · Business Growth & Technology Solutions',
   },

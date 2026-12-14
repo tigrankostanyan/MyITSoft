@@ -97,18 +97,18 @@ export const HeroTiltedMosaic = memo(function HeroTiltedMosaic() {
       className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] overflow-hidden lg:block"
       style={{
         maskImage:
-          'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, black 32%, black 94%, transparent 100%)',
+          'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, black 32%, black 100%)',
         WebkitMaskImage:
-          'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, black 32%, black 94%, transparent 100%)',
+          'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, black 32%, black 100%)',
       }}
     >
       <div
         className="h-full w-full"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%)',
+            'linear-gradient(to bottom, black 0%, black 82%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%)',
+            'linear-gradient(to bottom, black 0%, black 82%, transparent 100%)',
         }}
       >
         <div className="grid h-[155%] w-[112%] translate-x-[4%] -translate-y-[18%] rotate-[13deg] grid-cols-3 gap-4 xl:gap-5">

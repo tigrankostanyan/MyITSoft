@@ -7,6 +7,7 @@ import {
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
 } from '~/data/content'
+import { smoothScrollTo, smoothScrollToId } from '~/lib/smoothScroll'
 import { useTranslations } from '~/store/ui-store'
 import { FooterBrandStrip } from './footer/FooterBrandStrip'
 import { FooterMapCard } from './footer/FooterMapCard'
@@ -37,16 +38,16 @@ export const NewsletterFooter = memo(function NewsletterFooter({
     }
     const el = document.getElementById(target)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+      smoothScrollTo(el, { durationMs: 1450 })
       return
     }
     void navigate({ to: '/' }).then(() => {
       if (target === 'hero') {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0, { durationMs: 1350 })
         return
       }
       window.setTimeout(() => {
-        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' })
+        smoothScrollToId(target, { durationMs: 1450 })
       }, 280)
     })
   }
@@ -63,7 +64,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38bdf8]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3b9eff]/40 to-transparent"
       />
 
       <div className="site-container relative z-10">
@@ -83,7 +84,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
                   <button
                     type="button"
                     onClick={() => handleNavClick(item.target)}
-                    className="text-sm text-white/75 transition hover:text-[#38bdf8] cursor-pointer"
+                    className="text-sm text-white/75 transition hover:text-[#3b9eff] cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -92,7 +93,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
               <li>
                 <Link
                   to="/works"
-                  className="text-sm text-white/75 transition hover:text-[#38bdf8]"
+                  className="text-sm text-white/75 transition hover:text-[#3b9eff]"
                 >
                   {t.footer.navLinks.works}
                 </Link>
@@ -100,7 +101,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
               <li>
                 <Link
                   to="/contact"
-                  className="text-sm text-white/75 transition hover:text-[#38bdf8]"
+                  className="text-sm text-white/75 transition hover:text-[#3b9eff]"
                 >
                   {t.footer.navLinks.contact}
                 </Link>
@@ -118,7 +119,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
                   <button
                     type="button"
                     onClick={() => handleNavClick(SERVICE_TARGETS[idx] ?? 'services')}
-                    className="text-left text-sm text-white/75 transition hover:text-[#38bdf8] cursor-pointer"
+                    className="text-left text-sm text-white/75 transition hover:text-[#3b9eff] cursor-pointer"
                   >
                     {label}
                   </button>
@@ -137,7 +138,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
                   href={`tel:${CONTACT_PHONE}`}
                   className="inline-flex items-center gap-2.5 transition hover:text-white"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#3b9eff]" aria-hidden="true" />
                   <span className="font-mono-tech text-[13px] tabular-nums">
                     {CONTACT_PHONE_DISPLAY}
                   </span>
@@ -148,7 +149,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="inline-flex items-center gap-2.5 transition hover:text-white"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#00e5ff]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#3b9eff]" aria-hidden="true" />
                   <span>{CONTACT_EMAIL}</span>
                 </a>
               </li>
@@ -159,7 +160,7 @@ export const NewsletterFooter = memo(function NewsletterFooter({
                   rel="noopener noreferrer"
                   className="inline-flex items-start gap-2.5 transition hover:text-white"
                 >
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#38bdf8]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3b9eff]" aria-hidden="true" />
                   <span className="leading-snug">{t.footer.address}</span>
                 </a>
               </li>

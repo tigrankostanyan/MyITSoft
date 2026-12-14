@@ -80,7 +80,7 @@ function ContactPage() {
 
         <section className="relative z-20 -mt-32 pb-16 sm:-mt-36 sm:pb-24">
           <div className="site-container">
-            <div className="mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-white/12 bg-[#0b1122]/90 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(56,189,248,0.08)] md:backdrop-blur-md md:grid-cols-12">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-white/12 bg-[#0b1122]/90 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(59,158,255,0.08)] md:backdrop-blur-md md:grid-cols-12">
               <ContactInfoPanel />
               <ContactFormPanel />
             </div>

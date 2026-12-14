@@ -1,11 +1,14 @@
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Mail } from 'lucide-react'
 import { getCachedScrollY, getStableViewportWidth } from '~/lib/scroll-math'
+import { smoothScrollTo, smoothScrollToId } from '~/lib/smoothScroll'
 import { useTranslations } from '~/store/ui-store'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { NavbarBrand } from './NavbarBrand'
 import { MobileBottomNav } from './MobileBottomNav'
+
+type NavTabKey = 'hero' | 'shop' | 'services' | 'works' | 'faq' | 'contact'
 
 interface NavbarProps {
   onJumpTo?: (id: string) => void
@@ -23,8 +26,50 @@ export const Navbar = memo(function Navbar({
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<'hero' | 'shop' | 'services' | 'faq'>('hero')
   const scrolledRef = useRef(false)
-  const { t } = useTranslations()
+  const pillTrayRef = useRef<HTMLDivElement>(null)
+  const navItemRefs = useRef<Partial<Record<NavTabKey, HTMLElement | null>>>({})
+  const hasMeasuredRef = useRef(false)
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false, animate: false })
+  const { t, locale } = useTranslations()
   const navigate = useNavigate()
+
+  const activeTabKey: NavTabKey =
+    activePage === 'works'
+      ? 'works'
+      : activePage === 'shop'
+        ? 'contact'
+        : activeSection
+
+  const syncIndicator = useCallback((key: NavTabKey) => {
+    const el = navItemRefs.current[key]
+    if (!el || el.offsetWidth === 0) return
+    const shouldAnimate = hasMeasuredRef.current
+    hasMeasuredRef.current = true
+    setIndicator({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+      ready: true,
+      animate: shouldAnimate,
+    })
+  }, [])
+
+  useEffect(() => {
+    syncIndicator(activeTabKey)
+  }, [activeTabKey, locale, syncIndicator])
+
+  useEffect(() => {
+    const tray = pillTrayRef.current
+    if (!tray) return
+    const measure = () => syncIndicator(activeTabKey)
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    ro?.observe(tray)
+    void document.fonts?.ready.then(measure)
+    window.addEventListener('resize', measure, { passive: true })
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [activeTabKey, syncIndicator])
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,21 +82,22 @@ export const Navbar = memo(function Navbar({
       }
 
       if (activePage === 'home') {
-        const probe = y + window.innerHeight * 0.35
+        const probe = window.innerHeight * 0.35
         const faqEl = document.getElementById('faq')
         const servicesEl = document.getElementById('services')
         const shopEl = document.getElementById('shop')
-        if (faqEl && probe >= faqEl.offsetTop) {
+        if (faqEl && faqEl.getBoundingClientRect().top <= probe) {
           setActiveSection('faq')
-        } else if (servicesEl && probe >= servicesEl.offsetTop) {
+        } else if (servicesEl && servicesEl.getBoundingClientRect().top <= probe) {
           setActiveSection('services')
-        } else if (shopEl && probe >= shopEl.offsetTop) {
+        } else if (shopEl && shopEl.getBoundingClientRect().top <= probe) {
           setActiveSection('shop')
         } else {
           setActiveSection('hero')
         }
       }
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [activePage])
@@ -64,19 +110,19 @@ export const Navbar = memo(function Navbar({
     }
     void navigate({ to: '/' }).then(() => {
       if (targetId === 'hero') {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        smoothScrollTo(0, { durationMs: 1350 })
         return
       }
       window.setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })
+        smoothScrollToId(targetId, { durationMs: 1450 })
       }, 260)
     })
   }
 
   const activePillClass =
     'border-white/22 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_6px_18px_-4px_rgba(0,0,0,0.55)]'
-  const idlePillClass =
-    'border-transparent bg-transparent text-white/68 hover:bg-white/[0.05] hover:text-white'
+  const trayActiveTextClass = 'text-white'
+  const trayIdleTextClass = 'text-white/68 hover:text-white'
 
   return (
     <>
@@ -110,7 +156,7 @@ export const Navbar = memo(function Navbar({
               }`}
             >
               <div className="absolute inset-x-12 top-0 hidden h-px bg-gradient-to-r from-transparent via-white/30 to-transparent min-[576px]:block" />
-              <div className="absolute inset-x-20 bottom-0 hidden h-px bg-gradient-to-r from-transparent via-[#38bdf8]/35 to-transparent min-[576px]:block" />
+              <div className="absolute inset-x-20 bottom-0 hidden h-px bg-gradient-to-r from-transparent via-[#3b9eff]/35 to-transparent min-[576px]:block" />
             </div>
 
             {/* Left: Brand */}
@@ -145,69 +191,97 @@ export const Navbar = memo(function Navbar({
               )}
             </div>
 
-            {/* Center: Nested Glass Pill Tray with Raised Glossy Active Capsule */}
-            <div className="relative z-10 hidden items-center gap-1 rounded-full border border-white/[0.09] bg-white/[0.03] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] lg:flex">
+            {/* Center: Nested Glass Pill Tray with Smoothly Gliding Active Capsule */}
+            <div
+              ref={pillTrayRef}
+              className="relative z-10 hidden items-center gap-1 rounded-full border border-white/[0.09] bg-white/[0.03] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] lg:flex"
+            >
+              {/* Smoothly sliding glossy active pill */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full border border-white/22 bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_6px_18px_-4px_rgba(0,0,0,0.55)] will-change-transform ${
+                  indicator.animate
+                    ? 'transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                    : 'transition-opacity duration-200'
+                }`}
+                style={{
+                  width: `${indicator.width}px`,
+                  transform: `translate3d(${indicator.left}px, 0, 0)`,
+                  opacity: indicator.ready ? 1 : 0,
+                }}
+              />
+
               <button
+                ref={(el) => {
+                  navItemRefs.current.hero = el
+                }}
                 type="button"
                 onClick={() => handleSectionJump('hero')}
-                className={`rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-                  activePage === 'home' && activeSection === 'hero'
-                    ? activePillClass
-                    : idlePillClass
+                className={`relative z-10 rounded-full border border-transparent px-4 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
+                  activeTabKey === 'hero' ? trayActiveTextClass : trayIdleTextClass
                 }`}
               >
                 {t.footer.navLinks.home}
               </button>
 
               <button
+                ref={(el) => {
+                  navItemRefs.current.shop = el
+                }}
                 type="button"
                 onClick={() => handleSectionJump('shop')}
-                className={`rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-                  activePage === 'home' && activeSection === 'shop'
-                    ? activePillClass
-                    : idlePillClass
+                className={`relative z-10 rounded-full border border-transparent px-4 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
+                  activeTabKey === 'shop' ? trayActiveTextClass : trayIdleTextClass
                 }`}
               >
                 {t.footer.navLinks.solutions}
               </button>
 
               <button
+                ref={(el) => {
+                  navItemRefs.current.services = el
+                }}
                 type="button"
                 onClick={() => handleSectionJump('services')}
-                className={`rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-                  activePage === 'home' && activeSection === 'services'
-                    ? activePillClass
-                    : idlePillClass
+                className={`relative z-10 rounded-full border border-transparent px-4 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
+                  activeTabKey === 'services' ? trayActiveTextClass : trayIdleTextClass
                 }`}
               >
                 {t.footer.navLinks.services}
               </button>
 
               <Link
+                ref={(el) => {
+                  navItemRefs.current.works = el
+                }}
                 to="/works"
-                className={`rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 ${
-                  activePage === 'works' ? activePillClass : idlePillClass
+                className={`relative z-10 rounded-full border border-transparent px-4 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-300 ${
+                  activeTabKey === 'works' ? trayActiveTextClass : trayIdleTextClass
                 }`}
               >
                 {t.navbar.works}
               </Link>
 
               <button
+                ref={(el) => {
+                  navItemRefs.current.faq = el
+                }}
                 type="button"
                 onClick={() => handleSectionJump('faq')}
-                className={`rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-                  activePage === 'home' && activeSection === 'faq'
-                    ? activePillClass
-                    : idlePillClass
+                className={`relative z-10 rounded-full border border-transparent px-4 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
+                  activeTabKey === 'faq' ? trayActiveTextClass : trayIdleTextClass
                 }`}
               >
                 {t.footer.navLinks.faq}
               </button>
 
               <Link
+                ref={(el) => {
+                  navItemRefs.current.contact = el
+                }}
                 to="/contact"
-                className={`rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 ${
-                  activePage === 'shop' ? activePillClass : idlePillClass
+                className={`relative z-10 rounded-full border border-transparent px-4 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-300 ${
+                  activeTabKey === 'contact' ? trayActiveTextClass : trayIdleTextClass
                 }`}
               >
                 {t.navbar.contact}
@@ -233,12 +307,12 @@ export const Navbar = memo(function Navbar({
                 to="/contact"
                 className={`group hidden items-center gap-2 rounded-full border px-5 py-2.5 text-[13px] font-semibold tracking-wide transition-all duration-300 min-[576px]:flex ${
                   activePage === 'shop'
-                    ? 'border-[#38bdf8]/60 bg-[#38bdf8]/20 text-white shadow-[0_0_24px_-4px_rgba(56,189,248,0.55)]'
+                    ? 'border-[#3b9eff]/60 bg-[#3b9eff]/20 text-white shadow-[0_0_24px_-4px_rgba(59,158,255,0.55)]'
                     : 'border-white/22 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_22px_-6px_rgba(0,0,0,0.55)] hover:border-white hover:bg-white hover:text-[#081024]'
                 }`}
               >
                 <Mail
-                  className="h-3.5 w-3.5 text-[#38bdf8] transition-colors duration-300 group-hover:text-[#081024]"
+                  className="h-3.5 w-3.5 text-[#3b9eff] transition-colors duration-300 group-hover:text-[#081024]"
                   aria-hidden="true"
                 />
                 <span>{t.navbar.contact}</span>

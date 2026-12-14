@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { smoothScrollToId } from '~/lib/smoothScroll'
 import { useTranslations } from '~/store/ui-store'
 import { LAUNCH_STEPS } from './launchData'
 
@@ -16,11 +17,6 @@ export const LaunchStepsList = memo(function LaunchStepsList({
   const { t } = useTranslations()
   return (
     <div className="relative z-20 flex flex-col justify-center">
-      <div className="mb-1.5 inline-flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.16em] text-sky-300/75 uppercase min-[380px]:mb-2.5 sm:mb-4 sm:text-[11px]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_10px_#00e5ff]" />
-        <span>{t.launch.eyebrow}</span>
-      </div>
-
       <h2 className="font-display text-[clamp(1.45rem,5.2vw,4.35rem)] leading-[1.02] tracking-tight">
         <span className="text-white">{t.launch.titlePrimary} </span>
         <span className="text-[#7c89a6]">{t.launch.titleMuted}</span>
@@ -71,20 +67,21 @@ export const LaunchStepsList = memo(function LaunchStepsList({
 
       <div className="mt-2.5 flex flex-wrap items-center gap-3 min-[380px]:mt-3.5 sm:mt-7 lg:mt-10">
         <div className="flex items-center gap-2">
-          <span className="h-px w-8 bg-gradient-to-r from-[#38bdf8] to-transparent" />
+          <span className="h-px w-8 bg-gradient-to-r from-[#3b9eff] to-transparent" />
           <span
             ref={statusRef}
-            className="font-mono-tech text-[10px] tracking-[0.16em] text-sky-300/70 uppercase sm:text-[11px]"
+            className="font-mono-tech text-[10px] tracking-[0.16em] text-blue-300/70 uppercase sm:text-[11px]"
           >
             {t.launch.scrollHint}
           </span>
         </div>
-        <a
-          href="#footer-audit"
-          className="inline-flex items-center rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/10 px-4 py-1.5 font-heading text-[11px] font-bold tracking-[0.06em] text-white uppercase transition hover:border-[#38bdf8] hover:bg-[#38bdf8] hover:text-[#070b16] sm:text-xs"
+        <button
+          type="button"
+          onClick={() => smoothScrollToId('footer-audit', { durationMs: 1450 })}
+          className="inline-flex cursor-pointer items-center rounded-full border border-[#3b9eff]/40 bg-[#3b9eff]/10 px-4 py-1.5 font-heading text-[11px] font-bold tracking-[0.06em] text-white uppercase transition hover:border-[#2563eb] hover:bg-[#2563eb] hover:text-white sm:text-xs"
         >
           {t.launch.ctaButton}
-        </a>
+        </button>
       </div>
     </div>
   )
